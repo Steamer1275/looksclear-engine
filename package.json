@@ -1,0 +1,91 @@
+{
+  "name": "@looksclear/engine",
+  "version": "0.1.0",
+  "description": "Passive website risk scanning engine with a TypeScript API and CLI",
+  "author": "LooksClear",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Steamer1275/looksclear-engine.git"
+  },
+  "homepage": "https://github.com/Steamer1275/looksclear-engine#readme",
+  "bugs": {
+    "url": "https://github.com/Steamer1275/looksclear-engine/issues"
+  },
+  "keywords": [
+    "compliance",
+    "gdpr",
+    "privacy",
+    "accessibility",
+    "security-headers",
+    "website-scanner",
+    "cookie-consent",
+    "ccpa",
+    "wcag"
+  ],
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "looksclear": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": false,
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "undici": "^8.13.1",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/sdk": "^1.13.0",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.1"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": {
+      "optional": true
+    },
+    "axe-core": {
+      "optional": true
+    },
+    "playwright": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.13.0",
+    "@types/node": "^22.20.5",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.1",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.1"
+  },
+  "scripts": {
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run typecheck && npm test",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "examples:test": "vitest run test/examples.test.ts",
+    "examples:typecheck": "tsc --noEmit -p tsconfig.examples.json"
+  }
+}

@@ -1,0 +1,21 @@
+name: Propose a rule
+description: Suggest a rule with a legal basis and testable signal.
+body:
+  - type: input
+    id: jurisdiction
+    attributes:
+      label: Jurisdiction
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Primary legal source URL and section
+    validations:
+      required: true
+  - type: textarea
+    id: detection
+    attributes:
+      label: Detection idea and likely false positives
+    validations:
+      required: true

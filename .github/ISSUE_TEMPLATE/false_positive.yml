@@ -1,0 +1,27 @@
+name: False-positive report
+description: Explain why a finding appears incorrect.
+body:
+  - type: input
+    id: url
+    attributes:
+      label: URL (remove private query parameters)
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence shown by the scanner
+    validations:
+      required: true
+  - type: textarea
+    id: why_wrong
+    attributes:
+      label: Why do you believe it is wrong?
+    validations:
+      required: true

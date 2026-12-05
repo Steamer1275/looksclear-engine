@@ -1,0 +1,22 @@
+<!doctype html>
+<html>
+  <head><meta charset="utf-8"><title>Bad Shop — buy now</title>
+    <script src="https://www.googletagmanager.com/gtag/js?id=G-TEST123"></script>
+    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments)}; gtag('config', 'G-TEST123');</script>
+  </head>
+  <body>
+    <header><h1>Bad Shop</h1><nav><a href="/">Home</a><a href="/products">Products</a></nav></header>
+    <main>
+      <h2>Best handmade mug</h2><p>Only £12.99 — buy now!</p>
+      <p>Each mug is shaped and glazed by hand in small batches, with a comfortable handle and a durable finish for daily use. Choose a colour to brighten your kitchen and enjoy a practical gift made to last.</p>
+      <form action="/checkout" method="post">
+        <input type="hidden" name="price" value="12.99">
+        <input type="number" name="quantity" value="1">
+        <button>Add to basket</button>
+      </form>
+      <img src="/mug.jpg">
+      <img src="https://www.facebook.com/tr?id=123456789&ev=PageView&noscript=1" width="1" height="1" alt="">
+    </main>
+    <footer>Bad Shop</footer>
+  </body>
+</html>

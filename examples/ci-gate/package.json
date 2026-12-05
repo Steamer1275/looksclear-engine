@@ -1,0 +1,7 @@
+{
+  "name": "looksclear-ci-gate-example",
+  "private": true,
+  "scripts": {
+    "gate": "looksclear \"$SCAN_URL\" --fail-under \"${MIN_SCORE:-80}\" --fail-on high"
+  }
+}

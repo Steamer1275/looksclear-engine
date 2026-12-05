@@ -1,0 +1,19 @@
+name: Bug report
+description: Report incorrect scanner behavior.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule ID, if applicable
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction and expected behavior
+    validations:
+      required: true

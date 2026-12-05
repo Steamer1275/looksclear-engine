@@ -1,0 +1,5666 @@
+[
+  {
+    "id": "PRV-001",
+    "title": "No privacy policy found",
+    "category": "privacy",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.policy_missing",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 13–14 (right to be informed)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 13–14",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "California Consumer Privacy Act (as amended by CPRA)",
+        "jurisdiction": "US-STATE",
+        "url": "https://oag.ca.gov/privacy/ccpa"
+      },
+      {
+        "name": "ICO guidance: right to be informed",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/"
+      }
+    ]
+  },
+  {
+    "id": "PRV-002",
+    "title": "Privacy policy is hard to find",
+    "category": "privacy",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.policy_not_on_home",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-002 treats a legal hub as a review item but accepts a direct homepage link",
+    "negativeTest": "PRV-002 treats a legal hub as a review item but accepts a direct homepage link",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 13–14 (right to be informed)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 13–14",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "California Consumer Privacy Act (as amended by CPRA)",
+        "jurisdiction": "US-STATE",
+        "url": "https://oag.ca.gov/privacy/ccpa"
+      }
+    ]
+  },
+  {
+    "id": "PRV-003",
+    "title": "Privacy policy has no date or looks out of date",
+    "category": "privacy",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.policy_outdated",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-003 flags an undated policy and accepts a current update",
+    "negativeTest": "PRV-003 flags an undated policy and accepts a current update",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 13–14 (right to be informed)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13"
+      },
+      {
+        "name": "California Consumer Privacy Act (as amended by CPRA)",
+        "jurisdiction": "US-STATE",
+        "url": "https://oag.ca.gov/privacy/ccpa"
+      }
+    ]
+  },
+  {
+    "id": "PRV-004",
+    "title": "Privacy policy looks like an unedited template",
+    "category": "privacy",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.policy_template",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-004 flags a real policy placeholder but not ordinary prose",
+    "negativeTest": "PRV-004 flags a real policy placeholder but not ordinary prose",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 13–14 (right to be informed)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 13–14",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Act §5 (unfair or deceptive practices)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act"
+      }
+    ]
+  },
+  {
+    "id": "PRV-005",
+    "title": "Privacy policy is missing required information",
+    "category": "privacy",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "ai",
+    "detector": "privacy.policy_elements",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-005 reports missing policy elements from supplied analysis and accepts a complete analysis",
+    "negativeTest": "PRV-005 reports missing policy elements from supplied analysis and accepts a complete analysis",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 13–14 (right to be informed)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 13–14",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "California Consumer Privacy Act (as amended by CPRA)",
+        "jurisdiction": "US-STATE",
+        "url": "https://oag.ca.gov/privacy/ccpa"
+      },
+      {
+        "name": "ICO guidance: right to be informed",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/"
+      }
+    ]
+  },
+  {
+    "id": "PRV-006",
+    "title": "Third parties on your site aren't named in your privacy policy",
+    "category": "privacy",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.undisclosed_vendors",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-006 prompts when a detected service is not described but accepts a named provider",
+    "negativeTest": "PRV-006 prompts when a detected service is not described but accepts a named provider",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 13–14 (right to be informed)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 13–14",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "California Consumer Privacy Act (as amended by CPRA)",
+        "jurisdiction": "US-STATE",
+        "url": "https://oag.ca.gov/privacy/ccpa"
+      }
+    ]
+  },
+  {
+    "id": "PRV-007",
+    "title": "No 'Do Not Sell or Share My Personal Information' link",
+    "category": "privacy",
+    "severity": "medium",
+    "jurisdictions": [
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.no_dns_link",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "Cal. Civ. Code §1798.135 (opt-out links)",
+        "jurisdiction": "US-STATE",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1798.135.&lawCode=CIV"
+      },
+      {
+        "name": "CPPA regulations (incl. Global Privacy Control)",
+        "jurisdiction": "US-STATE",
+        "url": "https://cppa.ca.gov/regulations/"
+      },
+      {
+        "name": "Global Privacy Control specification",
+        "jurisdiction": "US-STATE",
+        "url": "https://globalprivacycontrol.org/"
+      }
+    ]
+  },
+  {
+    "id": "PRV-008",
+    "title": "Forms ask for more personal data than they seem to need",
+    "category": "privacy",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.excessive_form_fields",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-008 flags an unnecessary birth-date field and accepts a minimal signup",
+    "negativeTest": "PRV-008 flags an unnecessary birth-date field and accepts a minimal signup",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 5(1)(c) (data minimisation)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/5"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Regulation (EU) 2016/679",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      }
+    ]
+  },
+  {
+    "id": "PRV-009",
+    "title": "Signup or contact form has no privacy notice",
+    "category": "privacy",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.form_no_notice",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-009 flags a personal-data form without notice and accepts a nearby privacy notice",
+    "negativeTest": "PRV-009 flags a personal-data form without notice and accepts a nearby privacy notice",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 13–14 (right to be informed)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 13–14",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "CPPA regulations (incl. Global Privacy Control)",
+        "jurisdiction": "US-STATE",
+        "url": "https://cppa.ca.gov/regulations/"
+      }
+    ]
+  },
+  {
+    "id": "PRV-010",
+    "title": "Sensitive data collected without explicit consent",
+    "category": "privacy",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.sensitive_fields",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-010 flags a sensitive health field without explicit consent",
+    "negativeTest": "PRV-010 flags a sensitive health field without explicit consent",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 9 (special category data)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/9"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 9 (special category data)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "Washington My Health My Data Act",
+        "jurisdiction": "US-STATE",
+        "url": "https://www.atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy"
+      },
+      {
+        "name": "California Consumer Privacy Act (as amended by CPRA)",
+        "jurisdiction": "US-STATE",
+        "url": "https://oag.ca.gov/privacy/ccpa"
+      }
+    ]
+  },
+  {
+    "id": "PRV-011",
+    "title": "No clear way to delete an account or data",
+    "category": "privacy",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.no_deletion_route",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-011 and CKE-005 remain review prompts when the linked privacy policy cannot be read",
+    "negativeTest": "PRV-011 and CKE-005 remain review prompts when the linked privacy policy cannot be read",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 17 (right to erasure)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/17"
+      },
+      {
+        "name": "California Consumer Privacy Act (as amended by CPRA)",
+        "jurisdiction": "US-STATE",
+        "url": "https://oag.ca.gov/privacy/ccpa"
+      },
+      {
+        "name": "Apple App Review Guidelines 5.1.1",
+        "jurisdiction": "US",
+        "url": "https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage"
+      },
+      {
+        "name": "Google Play account deletion requirements",
+        "jurisdiction": "US",
+        "url": "https://support.google.com/googleplay/android-developer/answer/13327111"
+      }
+    ]
+  },
+  {
+    "id": "PRV-012",
+    "title": "No sign of ICO registration (UK)",
+    "category": "privacy",
+    "severity": "low",
+    "jurisdictions": [
+      "UK"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "privacy.no_ico_reference",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-012 flags a UK business policy without an ICO reference",
+    "negativeTest": "PRV-012 flags a UK business policy without an ICO reference",
+    "laws": [
+      {
+        "name": "Data Protection (Charges and Information) Regulations 2018",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/data-protection-fee/"
+      },
+      {
+        "name": "Data Protection Act 2018",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2018/12/contents"
+      }
+    ]
+  },
+  {
+    "id": "PRV-013",
+    "title": "No UK or EU representative named",
+    "category": "privacy",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "questionnaire",
+    "detector": "privacy.no_representative",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-013 flags a missing overseas representative on a UK-facing scan",
+    "negativeTest": "PRV-013 accepts a named representative in the privacy policy",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 27 (UK representative)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/27"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 27 (EU representative)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      }
+    ]
+  },
+  {
+    "id": "CKE-001",
+    "title": "Tracking starts before visitors consent",
+    "category": "cookies",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "browser",
+    "detector": "cookies.trackers_before_consent",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": [
+      {
+        "name": "Privacy and Electronic Communications Regulations 2003",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6"
+      },
+      {
+        "name": "ePrivacy Directive 2002/58/EC",
+        "ref": "Art. 5(3)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+      },
+      {
+        "name": "ICO guidance on storage and access technologies (cookies)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules/"
+      },
+      {
+        "name": "ICO guidance: exceptions to the cookie consent rule (PECR Sch. A1)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/"
+      }
+    ]
+  },
+  {
+    "id": "CKE-002",
+    "title": "No cookie banner, but non-essential trackers are present",
+    "category": "cookies",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "cookies.no_banner",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": [
+      {
+        "name": "Privacy and Electronic Communications Regulations 2003",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6"
+      },
+      {
+        "name": "ePrivacy Directive 2002/58/EC",
+        "ref": "Art. 5(3)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+      },
+      {
+        "name": "ICO guidance on storage and access technologies (cookies)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules/"
+      }
+    ]
+  },
+  {
+    "id": "CKE-003",
+    "title": "Cookie banner makes rejecting harder than accepting",
+    "category": "cookies",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "browser",
+    "detector": "cookies.no_reject",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": [
+      {
+        "name": "Privacy and Electronic Communications Regulations 2003",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6"
+      },
+      {
+        "name": "ICO guidance on storage and access technologies (cookies)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules/"
+      },
+      {
+        "name": "ePrivacy Directive 2002/58/EC",
+        "ref": "Art. 5(3)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+      }
+    ]
+  },
+  {
+    "id": "CKE-004",
+    "title": "Consent is assumed or pre-ticked",
+    "category": "cookies",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "cookies.implied_consent",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CKE-004 flags implied cookie consent but ignores terms consent",
+    "negativeTest": "CKE-004 flags implied cookie consent but ignores terms consent",
+    "laws": [
+      {
+        "name": "Privacy and Electronic Communications Regulations 2003",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6"
+      },
+      {
+        "name": "ePrivacy Directive 2002/58/EC",
+        "ref": "Art. 5(3)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+      },
+      {
+        "name": "UK GDPR",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/contents"
+      }
+    ]
+  },
+  {
+    "id": "CKE-005",
+    "title": "No cookie policy",
+    "category": "cookies",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "cookies.policy_missing",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PRV-011 and CKE-005 remain review prompts when the linked privacy policy cannot be read",
+    "negativeTest": "PRV-011 and CKE-005 remain review prompts when the linked privacy policy cannot be read",
+    "laws": [
+      {
+        "name": "Privacy and Electronic Communications Regulations 2003",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6"
+      },
+      {
+        "name": "ICO guidance on storage and access technologies (cookies)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules/"
+      }
+    ]
+  },
+  {
+    "id": "CKE-006",
+    "title": "Cookie policy doesn't match the cookies actually used",
+    "category": "cookies",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "cookies.policy_mismatch",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CKE-006 flags an undisclosed tracking vendor in the cookie policy",
+    "negativeTest": "CKE-006 flags an undisclosed tracking vendor in the cookie policy",
+    "laws": [
+      {
+        "name": "Privacy and Electronic Communications Regulations 2003",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6"
+      },
+      {
+        "name": "ICO guidance on storage and access technologies (cookies)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules/"
+      }
+    ]
+  },
+  {
+    "id": "CKE-007",
+    "title": "Session-replay tool records visitors",
+    "category": "cookies",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "cookies.session_replay",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CKE-007 flags session replay on a form page",
+    "negativeTest": "CKE-007 flags session replay on a form page",
+    "laws": [
+      {
+        "name": "California Invasion of Privacy Act, Penal Code §631",
+        "jurisdiction": "US-STATE",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=631.&lawCode=PEN"
+      },
+      {
+        "name": "Privacy and Electronic Communications Regulations 2003",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6"
+      },
+      {
+        "name": "UK GDPR",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/contents"
+      }
+    ]
+  },
+  {
+    "id": "CKE-008",
+    "title": "Advertising pixels load without consent controls",
+    "category": "cookies",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US-STATE"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "cookies.ad_pixels",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": [
+      {
+        "name": "Privacy and Electronic Communications Regulations 2003",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6"
+      },
+      {
+        "name": "ePrivacy Directive 2002/58/EC",
+        "ref": "Art. 5(3)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+      },
+      {
+        "name": "California Consumer Privacy Act (as amended by CPRA)",
+        "jurisdiction": "US-STATE",
+        "url": "https://oag.ca.gov/privacy/ccpa"
+      }
+    ]
+  },
+  {
+    "id": "CKE-010",
+    "title": "Trackers still run after visitors reject cookies",
+    "category": "cookies",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "browser",
+    "detector": "cookies.trackers_after_reject",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": [
+      {
+        "name": "Privacy and Electronic Communications Regulations 2003",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6"
+      },
+      {
+        "name": "ePrivacy Directive 2002/58/EC",
+        "ref": "Art. 5(3)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+      },
+      {
+        "name": "ICO guidance on storage and access technologies (cookies)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules/"
+      }
+    ]
+  },
+  {
+    "id": "CKE-011",
+    "title": "Cookie choice isn't remembered after reload",
+    "category": "cookies",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "browser",
+    "detector": "cookies.choice_not_remembered",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": [
+      {
+        "name": "ICO guidance on storage and access technologies (cookies)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules/"
+      },
+      {
+        "name": "ePrivacy Directive 2002/58/EC",
+        "ref": "Art. 5(3)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+      }
+    ]
+  },
+  {
+    "id": "CKE-009",
+    "title": "Browser fingerprinting detected",
+    "category": "cookies",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "cookies.fingerprinting",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CKE-009 flags canvas fingerprinting code and accepts ordinary analytics code",
+    "negativeTest": "CKE-009 flags canvas fingerprinting code and accepts ordinary analytics code",
+    "laws": [
+      {
+        "name": "Privacy and Electronic Communications Regulations 2003",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/6"
+      },
+      {
+        "name": "ICO guidance on storage and access technologies (cookies)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-pecr-rules/"
+      },
+      {
+        "name": "ePrivacy Directive 2002/58/EC",
+        "ref": "Art. 5(3)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj"
+      }
+    ]
+  },
+  {
+    "id": "AI-001",
+    "title": "AI features aren't disclosed",
+    "category": "ai",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "core",
+      "ai"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ai.undisclosed_ai",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "AI-001 flags undisclosed questionnaire-reported AI use",
+    "negativeTest": "AI-001 flags undisclosed questionnaire-reported AI use",
+    "laws": [
+      {
+        "name": "EU AI Act, Regulation (EU) 2024/1689",
+        "ref": "Art. 50 (transparency)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      },
+      {
+        "name": "FTC: artificial intelligence guidance and enforcement (incl. Operation AI Comply)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/industry/technology/artificial-intelligence"
+      },
+      {
+        "name": "ICO guidance on AI and data protection",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/"
+      },
+      {
+        "name": "Utah Artificial Intelligence Policy Act (SB 149, 2024)",
+        "jurisdiction": "US-STATE",
+        "url": "https://le.utah.gov/~2024/bills/static/SB0149.html"
+      }
+    ]
+  },
+  {
+    "id": "AI-002",
+    "title": "Chatbot may not say it's AI",
+    "category": "ai",
+    "severity": "medium",
+    "jurisdictions": [
+      "EU",
+      "US-STATE",
+      "UK"
+    ],
+    "packs": [
+      "core",
+      "ai"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ai.chatbot_no_disclosure",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": [
+      {
+        "name": "EU AI Act, Regulation (EU) 2024/1689",
+        "ref": "Art. 50 (transparency)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      },
+      {
+        "name": "California B&P Code §17940 (bot disclosure)",
+        "jurisdiction": "US-STATE",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?division=7.&chapter=6.&lawCode=BPC&part=3."
+      },
+      {
+        "name": "Utah Artificial Intelligence Policy Act (SB 149, 2024)",
+        "jurisdiction": "US-STATE",
+        "url": "https://le.utah.gov/~2024/bills/static/SB0149.html"
+      }
+    ]
+  },
+  {
+    "id": "AI-003",
+    "title": "AI chat has no crisis or safety signposting",
+    "category": "ai",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "ai",
+      "health"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ai.no_crisis_signposting",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": [
+      {
+        "name": "California SB 243 (companion chatbots)",
+        "jurisdiction": "US-STATE",
+        "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243"
+      },
+      {
+        "name": "Online Safety Act 2023",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2023/50/contents"
+      },
+      {
+        "name": "FTC Act §5 (unfair or deceptive practices)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act"
+      }
+    ]
+  },
+  {
+    "id": "AI-004",
+    "title": "AI-generated images may not be labelled",
+    "category": "ai",
+    "severity": "low",
+    "jurisdictions": [
+      "EU",
+      "UK",
+      "US"
+    ],
+    "packs": [
+      "core",
+      "ai"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ai.unlabelled_generated_media",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "AI-004 flags unlabelled generated media and accepts a disclosure",
+    "negativeTest": "AI-004 flags unlabelled generated media and accepts a disclosure",
+    "laws": [
+      {
+        "name": "EU AI Act, Regulation (EU) 2024/1689",
+        "ref": "Art. 50 (transparency)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+      },
+      {
+        "name": "UK CAP Code (non-broadcast advertising)",
+        "jurisdiction": "UK",
+        "url": "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html"
+      },
+      {
+        "name": "FTC Act §5 (unfair or deceptive practices)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act"
+      }
+    ]
+  },
+  {
+    "id": "AI-005",
+    "title": "Data goes to an AI provider your privacy policy doesn't mention",
+    "category": "ai",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "core",
+      "ai"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ai.ai_vendor_not_in_policy",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "AI-005 flags an AI vendor absent from the privacy policy",
+    "negativeTest": "AI-005 flags an AI vendor absent from the privacy policy",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 13–14 (right to be informed)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 13–14",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "ICO guidance on AI and data protection",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/"
+      }
+    ]
+  },
+  {
+    "id": "AI-006",
+    "title": "Bold AI claims that may be hard to prove",
+    "category": "ai",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "AI-006 flags an absolute accuracy claim",
+    "negativeTest": "AI-006 ignores a qualified AI description",
+    "laws": [
+      {
+        "name": "FTC: artificial intelligence guidance and enforcement (incl. Operation AI Comply)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/industry/technology/artificial-intelligence"
+      },
+      {
+        "name": "FTC Act §5 (unfair or deceptive practices)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act"
+      },
+      {
+        "name": "UK CAP Code (non-broadcast advertising)",
+        "jurisdiction": "UK",
+        "url": "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html"
+      },
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Sch. 20 (banned practices)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20"
+      }
+    ]
+  },
+  {
+    "id": "AI-007",
+    "title": "Automated decisions with no human review option",
+    "category": "ai",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US-STATE"
+    ],
+    "packs": [
+      "ai"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ai.automated_decisions",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "AI-007 flags an automated decision without human review",
+    "negativeTest": "AI-007 flags an automated decision without human review",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Arts 22A–22D (automated decisions, as amended by the Data (Use and Access) Act 2025)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/22A"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 22 (automated decisions)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "CPPA regulations (incl. Global Privacy Control)",
+        "jurisdiction": "US-STATE",
+        "url": "https://cppa.ca.gov/regulations/"
+      }
+    ]
+  },
+  {
+    "id": "CON-001",
+    "title": "Business identity details are missing",
+    "category": "consumer",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.identity_missing",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "Electronic Commerce (EC Directive) Regulations 2002",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+      },
+      {
+        "name": "Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/contents"
+      },
+      {
+        "name": "EU E-Commerce Directive 2000/31/EC",
+        "ref": "Art. 5",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2000/31/oj"
+      }
+    ]
+  },
+  {
+    "id": "CON-002",
+    "title": "UK company details missing",
+    "category": "consumer",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.uk_company_details",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-002 flags missing UK company particulars and accepts registration details",
+    "negativeTest": "CON-002 flags missing UK company particulars and accepts registration details",
+    "laws": [
+      {
+        "name": "Company, LLP and Business (Names and Trading Disclosures) Regulations 2015",
+        "ref": "reg. 24–25",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2015/17/contents"
+      },
+      {
+        "name": "Electronic Commerce (EC Directive) Regulations 2002",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+      }
+    ]
+  },
+  {
+    "id": "CON-003",
+    "title": "VAT mentioned but no VAT number shown",
+    "category": "consumer",
+    "severity": "low",
+    "jurisdictions": [
+      "UK"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.vat_number",
+    "lawRefCount": 1,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-003 flags a VAT mention without a number and accepts a registration number",
+    "negativeTest": "CON-003 flags a VAT mention without a number and accepts a registration number",
+    "laws": [
+      {
+        "name": "Electronic Commerce (EC Directive) Regulations 2002",
+        "ref": "reg. 6",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2002/2013/regulation/6"
+      }
+    ]
+  },
+  {
+    "id": "CON-004",
+    "title": "No terms of service found",
+    "category": "consumer",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.terms_missing",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/contents"
+      },
+      {
+        "name": "Consumer Rights Act 2015",
+        "ref": "Part 2 (unfair terms)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2015/15/part/2"
+      },
+      {
+        "name": "EU Consumer Rights Directive 2011/83/EU",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+      }
+    ]
+  },
+  {
+    "id": "CON-005",
+    "title": "Terms contain wording that's likely unfair to consumers",
+    "category": "consumer",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.unfair_terms",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-005 flags an unfair refund term and accepts a statutory-rights disclosure",
+    "negativeTest": "CON-005 flags an unfair refund term and accepts a statutory-rights disclosure",
+    "laws": [
+      {
+        "name": "Consumer Rights Act 2015",
+        "ref": "Part 2 (unfair terms)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2015/15/part/2"
+      },
+      {
+        "name": "Consumer Rights Act 2015",
+        "ref": "s.65 (negligence liability)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2015/15/section/65"
+      },
+      {
+        "name": "EU Unfair Commercial Practices Directive 2005/29/EC",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj"
+      }
+    ]
+  },
+  {
+    "id": "CON-006",
+    "title": "No refund or returns policy",
+    "category": "consumer",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US-STATE"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.refund_missing",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-006 flags missing refund terms for a shop and accepts a refund policy",
+    "negativeTest": "CON-006 flags missing refund terms for a shop and accepts a refund policy",
+    "laws": [
+      {
+        "name": "Consumer Contracts Regulations 2013",
+        "ref": "reg. 29–31 (14-day cancellation)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/29"
+      },
+      {
+        "name": "EU Consumer Rights Directive 2011/83/EU",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+      },
+      {
+        "name": "Stripe restricted businesses list",
+        "jurisdiction": "US",
+        "url": "https://stripe.com/legal/restricted-businesses"
+      }
+    ]
+  },
+  {
+    "id": "CON-007",
+    "title": "Refund policy doesn't mention the 14-day cancellation right",
+    "category": "consumer",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.no_14_day_right",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-007 flags refund terms without a cancellation window but accepts a compliant window",
+    "negativeTest": "CON-007 flags refund terms without a cancellation window but accepts a compliant window",
+    "laws": [
+      {
+        "name": "Consumer Contracts Regulations 2013",
+        "ref": "reg. 29–31 (14-day cancellation)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/29"
+      },
+      {
+        "name": "EU Consumer Rights Directive 2011/83/EU",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+      }
+    ]
+  },
+  {
+    "id": "CON-008",
+    "title": "Possible hidden or drip-priced fees",
+    "category": "consumer",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-008 flags a fee added at checkout",
+    "negativeTest": "CON-008 ignores a price with included fees",
+    "laws": [
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Sch. 20 (banned practices)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20"
+      },
+      {
+        "name": "FTC Rule on Unfair or Deceptive Fees, 16 CFR 464",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-464"
+      },
+      {
+        "name": "EU Unfair Commercial Practices Directive 2005/29/EC",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj"
+      }
+    ]
+  },
+  {
+    "id": "CON-009",
+    "title": "Prices shown without VAT to consumers",
+    "category": "consumer",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-009 flags consumer prices shown plus VAT",
+    "negativeTest": "CON-009 ignores consumer prices that include VAT",
+    "laws": [
+      {
+        "name": "Price Marking Order 2004",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2004/102/contents"
+      },
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Sch. 20 (banned practices)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20"
+      }
+    ]
+  },
+  {
+    "id": "CON-010",
+    "title": "Countdown timer or urgency wording — check it's genuine",
+    "category": "consumer",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.fake_urgency",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-010 flags false urgency but ignores ordinary promotion wording",
+    "negativeTest": "CON-010 flags false urgency but ignores ordinary promotion wording",
+    "laws": [
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Sch. 20 (banned practices)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20"
+      },
+      {
+        "name": "CMA: Online Choice Architecture",
+        "jurisdiction": "UK",
+        "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers"
+      },
+      {
+        "name": "FTC staff report: Bringing Dark Patterns to Light",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+      },
+      {
+        "name": "EU Unfair Commercial Practices Directive 2005/29/EC",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj"
+      }
+    ]
+  },
+  {
+    "id": "CON-011",
+    "title": "Scarcity claims — check they're accurate",
+    "category": "consumer",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-011 flags a scarcity claim",
+    "negativeTest": "CON-011 ignores ordinary stock information",
+    "laws": [
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Sch. 20 (banned practices)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20"
+      },
+      {
+        "name": "FTC staff report: Bringing Dark Patterns to Light",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+      },
+      {
+        "name": "EU Unfair Commercial Practices Directive 2005/29/EC",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj"
+      }
+    ]
+  },
+  {
+    "id": "CON-012",
+    "title": "Reviews or testimonials with no source or verification",
+    "category": "consumer",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.unverified_reviews",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-012 flags unverified testimonials but accepts a review process disclosure",
+    "negativeTest": "CON-012 flags unverified testimonials but accepts a review process disclosure",
+    "laws": [
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Sch. 20 (banned practices)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20"
+      },
+      {
+        "name": "CMA guidance on fake reviews (CMA208)",
+        "jurisdiction": "UK",
+        "url": "https://www.gov.uk/government/publications/fake-reviews-cma208"
+      },
+      {
+        "name": "FTC Rule on Consumer Reviews and Testimonials, 16 CFR 465",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465"
+      }
+    ]
+  },
+  {
+    "id": "CON-013",
+    "title": "'As seen on' logos or user-count claims — check you can prove them",
+    "category": "consumer",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-013 treats an unverifiable customer count as a review prompt",
+    "negativeTest": "CON-013 ignores a non-numeric customer statement",
+    "laws": [
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Sch. 20 (banned practices)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20"
+      },
+      {
+        "name": "FTC Act §5 (unfair or deceptive practices)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act"
+      },
+      {
+        "name": "UK CAP Code (non-broadcast advertising)",
+        "jurisdiction": "UK",
+        "url": "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html"
+      }
+    ]
+  },
+  {
+    "id": "CON-014",
+    "title": "Subscription renewal and cancellation terms aren't clear",
+    "category": "consumer",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "subscriptions"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.subscription_terms",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-014 flags subscription terms missing renewal and cancellation details",
+    "negativeTest": "CON-014 flags subscription terms missing renewal and cancellation details",
+    "laws": [
+      {
+        "name": "Restore Online Shoppers' Confidence Act (ROSCA)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/legal-library/browse/statutes/restore-online-shoppers-confidence-act"
+      },
+      {
+        "name": "California Automatic Renewal Law, B&P Code §17600 et seq.",
+        "jurisdiction": "US-STATE",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=7.&title=&part=3.&chapter=1.&article=9."
+      },
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Part 4, Ch. 2 (subscription contracts; not yet in force, expected January 2027)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/part/4/chapter/2"
+      },
+      {
+        "name": "Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/contents"
+      }
+    ]
+  },
+  {
+    "id": "CON-015",
+    "title": "Free trial doesn't explain what happens when it ends",
+    "category": "consumer",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "subscriptions"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.trial_terms",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-015 flags a free trial without charge or reminder terms",
+    "negativeTest": "CON-015 flags a free trial without charge or reminder terms",
+    "laws": [
+      {
+        "name": "Restore Online Shoppers' Confidence Act (ROSCA)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/legal-library/browse/statutes/restore-online-shoppers-confidence-act"
+      },
+      {
+        "name": "California Automatic Renewal Law, B&P Code §17600 et seq.",
+        "jurisdiction": "US-STATE",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=BPC&division=7.&title=&part=3.&chapter=1.&article=9."
+      },
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Part 4, Ch. 2 (subscription contracts; not yet in force, expected January 2027)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/part/4/chapter/2"
+      }
+    ]
+  },
+  {
+    "id": "CON-016",
+    "title": "Confirmshaming or guilt-trip wording",
+    "category": "consumer",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-016 flags confirmshaming wording",
+    "negativeTest": "CON-016 ignores a neutral dismissal",
+    "laws": [
+      {
+        "name": "CMA: Online Choice Architecture",
+        "jurisdiction": "UK",
+        "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers"
+      },
+      {
+        "name": "FTC staff report: Bringing Dark Patterns to Light",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+      },
+      {
+        "name": "EU Unfair Commercial Practices Directive 2005/29/EC",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2005/29/oj"
+      }
+    ]
+  },
+  {
+    "id": "CON-017",
+    "title": "Pre-ticked extras or sneak-into-basket",
+    "category": "consumer",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.preticked_addons",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-017 flags a pre-ticked paid add-on but ignores an unchecked option",
+    "negativeTest": "CON-017 flags a pre-ticked paid add-on but ignores an unchecked option",
+    "laws": [
+      {
+        "name": "Consumer Contracts Regulations 2013",
+        "ref": "reg. 40 (additional payments)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/40"
+      },
+      {
+        "name": "EU Consumer Rights Directive 2011/83/EU",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+      },
+      {
+        "name": "FTC staff report: Bringing Dark Patterns to Light",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/reports/bringing-dark-patterns-light"
+      }
+    ]
+  },
+  {
+    "id": "CON-018",
+    "title": "Account required to buy",
+    "category": "consumer",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-018 flags a required checkout account",
+    "negativeTest": "CON-018 ignores optional account registration",
+    "laws": [
+      {
+        "name": "CMA: Online Choice Architecture",
+        "jurisdiction": "UK",
+        "url": "https://www.gov.uk/government/publications/online-choice-architecture-how-digital-design-can-harm-competition-and-consumers"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 5(1)(c) (data minimisation)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/5"
+      }
+    ]
+  },
+  {
+    "id": "CON-019",
+    "title": "Delivery times, costs or countries aren't stated",
+    "category": "consumer",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.delivery_info",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-019 flags missing delivery terms but accepts a shipping page",
+    "negativeTest": "CON-019 flags missing delivery terms but accepts a shipping page",
+    "laws": [
+      {
+        "name": "Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/contents"
+      },
+      {
+        "name": "EU Consumer Rights Directive 2011/83/EU",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj"
+      }
+    ]
+  },
+  {
+    "id": "CON-020",
+    "title": "Gift cards or vouchers without clear expiry terms",
+    "category": "consumer",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "US"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "consumer.gift_card_expiry",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "CON-020 flags gift-card wording without expiry terms but accepts a clear no-expiry statement",
+    "negativeTest": "CON-020 flags gift-card wording without expiry terms but accepts a clear no-expiry statement",
+    "laws": [
+      {
+        "name": "Regulation E gift card rules, 12 CFR 1005.20",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-12/chapter-X/part-1005/subpart-A/section-1005.20"
+      },
+      {
+        "name": "Consumer Rights Act 2015",
+        "ref": "Part 2 (unfair terms)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2015/15/part/2"
+      }
+    ]
+  },
+  {
+    "id": "MKT-001",
+    "title": "Newsletter signup has pre-ticked or unclear consent",
+    "category": "marketing",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "marketing.newsletter_consent",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "MKT-001 flags a pre-ticked marketing box but not an organisation-name checkbox",
+    "negativeTest": "MKT-001 flags a pre-ticked marketing box but not an organisation-name checkbox",
+    "laws": [
+      {
+        "name": "PECR 2003",
+        "ref": "reg. 22 (email marketing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/22"
+      },
+      {
+        "name": "UK GDPR",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/contents"
+      }
+    ]
+  },
+  {
+    "id": "MKT-002",
+    "title": "SMS or WhatsApp marketing signup without clear consent wording",
+    "category": "marketing",
+    "severity": "high",
+    "jurisdictions": [
+      "US",
+      "UK"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "marketing.sms_consent",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "MKT-002 flags text-message signup without consent wording",
+    "negativeTest": "MKT-002 flags text-message signup without consent wording",
+    "laws": [
+      {
+        "name": "Telephone Consumer Protection Act, 47 U.S.C. §227",
+        "jurisdiction": "US",
+        "url": "https://www.law.cornell.edu/uscode/text/47/227"
+      },
+      {
+        "name": "PECR 2003",
+        "ref": "reg. 22 (email marketing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/22"
+      }
+    ]
+  },
+  {
+    "id": "MKT-003",
+    "title": "Affiliate links without a clear disclosure",
+    "category": "marketing",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "US",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "marketing.affiliate_undisclosed",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "MKT-003 flags an affiliate link without disclosure",
+    "negativeTest": "MKT-003 flags an affiliate link without disclosure",
+    "laws": [
+      {
+        "name": "FTC Endorsement Guides, 16 CFR 255",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255"
+      },
+      {
+        "name": "ASA advice: affiliate marketing",
+        "jurisdiction": "UK",
+        "url": "https://www.asa.org.uk/advice-online/affiliate-marketing.html"
+      },
+      {
+        "name": "UK CAP Code (non-broadcast advertising)",
+        "jurisdiction": "UK",
+        "url": "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html"
+      },
+      {
+        "name": "Amazon Associates Program Operating Agreement",
+        "jurisdiction": "US",
+        "url": "https://affiliate-program.amazon.com/help/operating/agreement"
+      }
+    ]
+  },
+  {
+    "id": "MKT-004",
+    "title": "Claims that need evidence ('best', 'guaranteed', 'clinically proven')",
+    "category": "marketing",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "MKT-004 flags a clinical efficacy claim",
+    "negativeTest": "MKT-004 ignores ordinary product copy",
+    "laws": [
+      {
+        "name": "UK CAP Code (non-broadcast advertising)",
+        "jurisdiction": "UK",
+        "url": "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html"
+      },
+      {
+        "name": "FTC Act §5 (unfair or deceptive practices)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act"
+      },
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Sch. 20 (banned practices)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20"
+      }
+    ]
+  },
+  {
+    "id": "MKT-005",
+    "title": "Environmental claims without evidence",
+    "category": "marketing",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "marketing.greenwashing",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "MKT-005 flags an unsupported environmental claim and accepts certification",
+    "negativeTest": "MKT-005 flags an unsupported environmental claim and accepts certification",
+    "laws": [
+      {
+        "name": "CMA Green Claims Code",
+        "jurisdiction": "UK",
+        "url": "https://www.gov.uk/government/publications/green-claims-code-making-environmental-claims"
+      },
+      {
+        "name": "EU Empowering Consumers for the Green Transition Directive 2024/825",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2024/825/oj"
+      },
+      {
+        "name": "FTC Green Guides, 16 CFR 260",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-260"
+      },
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Sch. 20 (banned practices)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20"
+      }
+    ]
+  },
+  {
+    "id": "MKT-006",
+    "title": "Marketing email templates lack unsubscribe link or postal address",
+    "category": "marketing",
+    "severity": "medium",
+    "jurisdictions": [
+      "US",
+      "UK"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.email_footer",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "CAN-SPAM Act (FTC compliance guide)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business"
+      },
+      {
+        "name": "PECR 2003",
+        "ref": "reg. 22 (email marketing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/22"
+      },
+      {
+        "name": "Google email sender guidelines",
+        "jurisdiction": "US",
+        "url": "https://support.google.com/a/answer/81126"
+      }
+    ]
+  },
+  {
+    "id": "ACC-001",
+    "title": "Images missing alt text",
+    "category": "accessibility",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.img_alt",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "1.1.1 Non-text Content",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#non-text-content"
+      },
+      {
+        "name": "Equality Act 2010",
+        "ref": "s.20 and s.29 (services, reasonable adjustments)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/29"
+      },
+      {
+        "name": "ADA Title III — DOJ web accessibility guidance",
+        "jurisdiction": "US",
+        "url": "https://www.ada.gov/resources/web-guidance/"
+      },
+      {
+        "name": "European Accessibility Act, Directive (EU) 2019/882",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj"
+      }
+    ]
+  },
+  {
+    "id": "ACC-002",
+    "title": "Text with insufficient colour contrast",
+    "category": "accessibility",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "browser",
+    "detector": "accessibility.axe",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "1.4.3 Contrast (Minimum)",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum"
+      },
+      {
+        "name": "Equality Act 2010",
+        "ref": "s.20 and s.29 (services, reasonable adjustments)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/29"
+      },
+      {
+        "name": "ADA Title III — DOJ web accessibility guidance",
+        "jurisdiction": "US",
+        "url": "https://www.ada.gov/resources/web-guidance/"
+      },
+      {
+        "name": "European Accessibility Act, Directive (EU) 2019/882",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj"
+      }
+    ]
+  },
+  {
+    "id": "ACC-003",
+    "title": "Form fields without labels",
+    "category": "accessibility",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.form_labels",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "1.3.1 Info and Relationships",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#info-and-relationships"
+      },
+      {
+        "name": "WCAG 2.2",
+        "ref": "3.3.2 Labels or Instructions",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#labels-or-instructions"
+      },
+      {
+        "name": "Equality Act 2010",
+        "ref": "s.20 and s.29 (services, reasonable adjustments)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/29"
+      },
+      {
+        "name": "ADA Title III — DOJ web accessibility guidance",
+        "jurisdiction": "US",
+        "url": "https://www.ada.gov/resources/web-guidance/"
+      }
+    ]
+  },
+  {
+    "id": "ACC-004",
+    "title": "Page language not set",
+    "category": "accessibility",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.html_lang",
+    "lawRefCount": 1,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "3.1.1 Language of Page",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#language-of-page"
+      }
+    ]
+  },
+  {
+    "id": "ACC-005",
+    "title": "No skip link or main landmark",
+    "category": "accessibility",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.skip_link",
+    "lawRefCount": 1,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "ACC-005 flags a page without a main landmark or skip link",
+    "negativeTest": "ACC-005 flags a page without a main landmark or skip link",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "2.4.1 Bypass Blocks",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#bypass-blocks"
+      }
+    ]
+  },
+  {
+    "id": "ACC-006",
+    "title": "Focus outlines removed",
+    "category": "accessibility",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.focus_removed",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "ACC-006 flags removed keyboard focus and accepts visible focus styling",
+    "negativeTest": "ACC-006 flags removed keyboard focus and accepts visible focus styling",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "2.4.7 Focus Visible",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#focus-visible"
+      },
+      {
+        "name": "WCAG 2.2",
+        "ref": "2.4.11 Focus Not Obscured (Minimum)",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum"
+      }
+    ]
+  },
+  {
+    "id": "ACC-007",
+    "title": "Video without captions",
+    "category": "accessibility",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.video_captions",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "ACC-007 flags a video without captions and accepts a captions track",
+    "negativeTest": "ACC-007 flags a video without captions and accepts a captions track",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "1.2.2 Captions (Prerecorded)",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#captions-prerecorded"
+      },
+      {
+        "name": "ADA Title III — DOJ web accessibility guidance",
+        "jurisdiction": "US",
+        "url": "https://www.ada.gov/resources/web-guidance/"
+      },
+      {
+        "name": "European Accessibility Act, Directive (EU) 2019/882",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj"
+      }
+    ]
+  },
+  {
+    "id": "ACC-008",
+    "title": "Media plays automatically",
+    "category": "accessibility",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.autoplay",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "ACC-008 flags autoplay with sound and accepts muted autoplay",
+    "negativeTest": "ACC-008 flags autoplay with sound and accepts muted autoplay",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "1.4.2 Audio Control",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#audio-control"
+      },
+      {
+        "name": "WCAG 2.2",
+        "ref": "2.2.2 Pause, Stop, Hide",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#pause-stop-hide"
+      }
+    ]
+  },
+  {
+    "id": "ACC-009",
+    "title": "Tap targets too small",
+    "category": "accessibility",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "browser",
+    "detector": "accessibility.axe",
+    "lawRefCount": 1,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "2.5.8 Target Size (Minimum)",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#target-size-minimum"
+      }
+    ]
+  },
+  {
+    "id": "ACC-010",
+    "title": "CAPTCHA without an accessible alternative",
+    "category": "accessibility",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.captcha",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "ACC-010 flags a CAPTCHA vendor and ignores a site without CAPTCHA",
+    "negativeTest": "ACC-010 flags a CAPTCHA vendor and ignores a site without CAPTCHA",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "3.3.8 Accessible Authentication (Minimum)",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#accessible-authentication-minimum"
+      },
+      {
+        "name": "ADA Title III — DOJ web accessibility guidance",
+        "jurisdiction": "US",
+        "url": "https://www.ada.gov/resources/web-guidance/"
+      }
+    ]
+  },
+  {
+    "id": "ACC-011",
+    "title": "No accessibility statement",
+    "category": "accessibility",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.statement_missing",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "European Accessibility Act, Directive (EU) 2019/882",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj"
+      },
+      {
+        "name": "Equality Act 2010",
+        "ref": "s.20 and s.29 (services, reasonable adjustments)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/29"
+      }
+    ]
+  },
+  {
+    "id": "ACC-012",
+    "title": "Buttons or links with no accessible name",
+    "category": "accessibility",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.empty_controls",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "ACC-012 flags an unnamed control and accepts labelled controls",
+    "negativeTest": "ACC-012 flags an unnamed control and accepts labelled controls",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "4.1.2 Name, Role, Value",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#name-role-value"
+      },
+      {
+        "name": "WCAG 2.2",
+        "ref": "2.4.4 Link Purpose (In Context)",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#link-purpose-in-context"
+      }
+    ]
+  },
+  {
+    "id": "ACC-013",
+    "title": "Zoom is disabled",
+    "category": "accessibility",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.zoom_disabled",
+    "lawRefCount": 1,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "ACC-013 flags disabled viewport zoom and accepts scalable viewport settings",
+    "negativeTest": "ACC-013 flags disabled viewport zoom and accepts scalable viewport settings",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "ref": "1.4.4 Resize Text",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/#resize-text"
+      }
+    ]
+  },
+  {
+    "id": "ACC-014",
+    "title": "PDF documents linked — check they're accessible",
+    "category": "accessibility",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.pdfs",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "ACC-014 flags an own-site PDF and ignores an external PDF",
+    "negativeTest": "ACC-014 flags an own-site PDF and ignores an external PDF",
+    "laws": [
+      {
+        "name": "WCAG 2.2",
+        "jurisdiction": "INTL",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      },
+      {
+        "name": "ADA Title III — DOJ web accessibility guidance",
+        "jurisdiction": "US",
+        "url": "https://www.ada.gov/resources/web-guidance/"
+      }
+    ]
+  },
+  {
+    "id": "ACC-015",
+    "title": "E-commerce site with accessibility issues (US lawsuit exposure)",
+    "category": "accessibility",
+    "severity": "medium",
+    "jurisdictions": [
+      "US"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "accessibility.ada_ecommerce",
+    "lawRefCount": 1,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "ADA Title III — DOJ web accessibility guidance",
+        "jurisdiction": "US",
+        "url": "https://www.ada.gov/resources/web-guidance/"
+      }
+    ]
+  },
+  {
+    "id": "KID-001",
+    "title": "Site appears aimed at children without age checks or child-safe settings",
+    "category": "children",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "US",
+      "EU"
+    ],
+    "packs": [
+      "kids"
+    ],
+    "detectionMethod": "passive",
+    "detector": "children.child_directed",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "KID-001 flags child-directed copy without age safeguards",
+    "negativeTest": "KID-001 flags child-directed copy without age safeguards",
+    "laws": [
+      {
+        "name": "COPPA Rule, 16 CFR 312",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+      },
+      {
+        "name": "ICO Age Appropriate Design Code (Children's Code)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/"
+      },
+      {
+        "name": "Online Safety Act 2023",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2023/50/contents"
+      }
+    ]
+  },
+  {
+    "id": "KID-002",
+    "title": "Collects children's data without parental consent",
+    "category": "children",
+    "severity": "critical",
+    "jurisdictions": [
+      "US",
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "kids"
+    ],
+    "detectionMethod": "passive",
+    "detector": "children.no_parental_consent",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "KID-002 flags child-directed signup without parental consent",
+    "negativeTest": "KID-002 flags child-directed signup without parental consent",
+    "laws": [
+      {
+        "name": "COPPA Rule, 16 CFR 312",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+      },
+      {
+        "name": "ICO Age Appropriate Design Code (Children's Code)",
+        "jurisdiction": "UK",
+        "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/childrens-code-guidance-and-resources/"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Regulation (EU) 2016/679",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      }
+    ]
+  },
+  {
+    "id": "KID-003",
+    "title": "Age-restricted products without age verification",
+    "category": "children",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "US",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "children.age_restricted",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "KID-003 flags age-restricted goods without an age gate",
+    "negativeTest": "KID-003 flags age-restricted goods without an age gate",
+    "laws": [
+      {
+        "name": "Licensing Act 2003 (sale of alcohol to children)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2003/17/contents"
+      },
+      {
+        "name": "Offensive Weapons Act 2019 (remote sale of knives)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2019/17/contents"
+      },
+      {
+        "name": "Online Safety Act 2023",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2023/50/contents"
+      },
+      {
+        "name": "Stripe restricted businesses list",
+        "jurisdiction": "US",
+        "url": "https://stripe.com/legal/restricted-businesses"
+      }
+    ]
+  },
+  {
+    "id": "KID-004",
+    "title": "User-to-user features without reporting tools (Online Safety Act)",
+    "category": "children",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU"
+    ],
+    "packs": [
+      "ugc"
+    ],
+    "detectionMethod": "passive",
+    "detector": "children.osa_ugc",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "KID-004 flags user content without reporting or moderation guidance",
+    "negativeTest": "KID-004 flags user content without reporting or moderation guidance",
+    "laws": [
+      {
+        "name": "Online Safety Act 2023",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2023/50/contents"
+      },
+      {
+        "name": "Ofcom: Online Safety codes and guidance",
+        "jurisdiction": "UK",
+        "url": "https://www.ofcom.org.uk/online-safety"
+      },
+      {
+        "name": "EU Digital Services Act, Regulation (EU) 2022/2065",
+        "ref": "Art. 16 (notice and action)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+      }
+    ]
+  },
+  {
+    "id": "UGC-001",
+    "title": "No content policy or community guidelines",
+    "category": "ugc",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "ugc"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ugc.no_content_policy",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "UGC-001 flags a community feature without content policy",
+    "negativeTest": "UGC-001 flags a community feature without content policy",
+    "laws": [
+      {
+        "name": "Online Safety Act 2023",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2023/50/contents"
+      },
+      {
+        "name": "EU Digital Services Act, Regulation (EU) 2022/2065",
+        "ref": "Art. 16 (notice and action)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+      }
+    ]
+  },
+  {
+    "id": "UGC-002",
+    "title": "No copyright takedown (DMCA) process",
+    "category": "ugc",
+    "severity": "medium",
+    "jurisdictions": [
+      "US",
+      "EU"
+    ],
+    "packs": [
+      "ugc"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ugc.no_dmca",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "UGC-002 flags US user content without a copyright complaint process",
+    "negativeTest": "UGC-002 flags US user content without a copyright complaint process",
+    "laws": [
+      {
+        "name": "DMCA safe harbour, 17 U.S.C. §512",
+        "jurisdiction": "US",
+        "url": "https://www.law.cornell.edu/uscode/text/17/512"
+      },
+      {
+        "name": "US Copyright Office DMCA designated agent directory",
+        "jurisdiction": "US",
+        "url": "https://www.copyright.gov/dmca-directory/"
+      },
+      {
+        "name": "EU Digital Services Act, Regulation (EU) 2022/2065",
+        "ref": "Art. 16 (notice and action)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj"
+      }
+    ]
+  },
+  {
+    "id": "UGC-003",
+    "title": "Public uploads without size limits or scanning",
+    "category": "ugc",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "ugc"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.upload_limits",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "Online Safety Act 2023",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2023/50/contents"
+      }
+    ]
+  },
+  {
+    "id": "SEC-001",
+    "title": "SSL certificate problem",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "dns",
+    "detector": "security.tls",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-001 flags an invalid TLS certificate but accepts a healthy one",
+    "negativeTest": "SEC-001 flags an invalid TLS certificate but accepts a healthy one",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-002",
+    "title": "Site works over plain HTTP",
+    "category": "security",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.http",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-002 flags plain HTTP and accepts HTTPS",
+    "negativeTest": "SEC-002 flags plain HTTP and accepts HTTPS",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-003",
+    "title": "Mixed content: HTTPS page loads HTTP resources",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.mixed_content",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-003 flags active mixed content and accepts HTTPS scripts",
+    "negativeTest": "SEC-003 flags active mixed content and accepts HTTPS scripts",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-004",
+    "title": "No Content Security Policy",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "header.missing",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      },
+      {
+        "name": "OWASP Secure Headers Project",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-project-secure-headers/"
+      }
+    ]
+  },
+  {
+    "id": "SEC-005",
+    "title": "No HSTS header",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "header.missing",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-005 flags a confirmed missing HSTS header but accepts a preloaded host",
+    "negativeTest": "SEC-005 flags a confirmed missing HSTS header but accepts a preloaded host",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      },
+      {
+        "name": "OWASP Secure Headers Project",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-project-secure-headers/"
+      }
+    ]
+  },
+  {
+    "id": "SEC-006",
+    "title": "No clickjacking protection",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "header.missing",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      },
+      {
+        "name": "OWASP Secure Headers Project",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-project-secure-headers/"
+      }
+    ]
+  },
+  {
+    "id": "SEC-007",
+    "title": "No Referrer-Policy header",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "header.missing",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      },
+      {
+        "name": "OWASP Secure Headers Project",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-project-secure-headers/"
+      }
+    ]
+  },
+  {
+    "id": "SEC-008",
+    "title": "No Permissions-Policy header",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "header.missing",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      },
+      {
+        "name": "OWASP Secure Headers Project",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-project-secure-headers/"
+      }
+    ]
+  },
+  {
+    "id": "SEC-009",
+    "title": "Secret key exposed in front-end code",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.frontend_secrets",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-009 flags a known example AWS key pattern but ignores ordinary code",
+    "negativeTest": "SEC-009 flags a known example AWS key pattern but ignores ordinary code",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-010",
+    "title": "Sensitive file publicly reachable",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.exposed_files",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-010 flags a linked exposed environment file when returned",
+    "negativeTest": "SEC-010 flags a linked exposed environment file when returned",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-011",
+    "title": "Source maps are public",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.source_maps",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-011 flags a publicly served source map",
+    "negativeTest": "SEC-011 flags a publicly served source map",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-012",
+    "title": "Public storage bucket referenced",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.public_buckets",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-012 flags a referenced public bucket address",
+    "negativeTest": "SEC-012 flags a referenced public bucket address",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-013",
+    "title": "Firebase config found — check your security rules",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.firebase_config",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-013 treats a public Firebase config as a review prompt, not a high-confidence secret",
+    "negativeTest": "SEC-013 treats a public Firebase config as a review prompt, not a high-confidence secret",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-014",
+    "title": "JavaScript library with known vulnerabilities",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.vulnerable_libs",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-014 reports mocked OSV vulnerabilities and accepts an unaffected version",
+    "negativeTest": "SEC-014 reports mocked OSV vulnerabilities and accepts an unaffected version",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      },
+      {
+        "name": "OSV vulnerability database",
+        "jurisdiction": "INTL",
+        "url": "https://osv.dev"
+      }
+    ]
+  },
+  {
+    "id": "SEC-015",
+    "title": "Software version publicly disclosed",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.version_disclosure",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-015 flags a versioned server header and accepts a generic header",
+    "negativeTest": "SEC-015 flags a versioned server header and accepts a generic header",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-016",
+    "title": "No security.txt or vulnerability disclosure contact",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.security_txt",
+    "lawRefCount": 1,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-016 flags missing security.txt and accepts a present file",
+    "negativeTest": "SEC-016 flags missing security.txt and accepts a present file",
+    "laws": [
+      {
+        "name": "RFC 9116 (security.txt)",
+        "jurisdiction": "INTL",
+        "url": "https://www.rfc-editor.org/rfc/rfc9116"
+      }
+    ]
+  },
+  {
+    "id": "SEC-017",
+    "title": "No SPF record for your email domain",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "dns",
+    "detector": "dns.spf",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-017, SEC-018 and SEC-019 distinguish absent email records from configured records",
+    "negativeTest": "SEC-017, SEC-018 and SEC-019 distinguish absent email records from configured records",
+    "laws": [
+      {
+        "name": "NCSC email security and anti-spoofing",
+        "jurisdiction": "UK",
+        "url": "https://www.ncsc.gov.uk/collection/email-security-and-anti-spoofing"
+      },
+      {
+        "name": "Google email sender guidelines",
+        "jurisdiction": "US",
+        "url": "https://support.google.com/a/answer/81126"
+      }
+    ]
+  },
+  {
+    "id": "SEC-018",
+    "title": "No DMARC policy, or DMARC set to 'none'",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "dns",
+    "detector": "dns.dmarc",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-017, SEC-018 and SEC-019 distinguish absent email records from configured records",
+    "negativeTest": "SEC-017, SEC-018 and SEC-019 distinguish absent email records from configured records",
+    "laws": [
+      {
+        "name": "NCSC email security and anti-spoofing",
+        "jurisdiction": "UK",
+        "url": "https://www.ncsc.gov.uk/collection/email-security-and-anti-spoofing"
+      },
+      {
+        "name": "Google email sender guidelines",
+        "jurisdiction": "US",
+        "url": "https://support.google.com/a/answer/81126"
+      }
+    ]
+  },
+  {
+    "id": "SEC-019",
+    "title": "DKIM not found on common selectors",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "dns",
+    "detector": "dns.dkim",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-017, SEC-018 and SEC-019 distinguish absent email records from configured records",
+    "negativeTest": "SEC-017, SEC-018 and SEC-019 distinguish absent email records from configured records",
+    "laws": [
+      {
+        "name": "NCSC email security and anti-spoofing",
+        "jurisdiction": "UK",
+        "url": "https://www.ncsc.gov.uk/collection/email-security-and-anti-spoofing"
+      },
+      {
+        "name": "Google email sender guidelines",
+        "jurisdiction": "US",
+        "url": "https://support.google.com/a/answer/81126"
+      }
+    ]
+  },
+  {
+    "id": "SEC-020",
+    "title": "Cookies set without security flags",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.cookie_flags",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-020 flags a session cookie without security flags and accepts a hardened cookie",
+    "negativeTest": "SEC-020 flags a session cookie without security flags and accepts a hardened cookie",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-021",
+    "title": "Debug or error output visible to visitors",
+    "category": "security",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "security.debug_exposed",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-021 ignores a documented stack trace but detects an exposed error page",
+    "negativeTest": "SEC-021 ignores a documented stack trace but detects an exposed error page",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-030",
+    "title": "Hardcoded secrets in the repository",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.secrets",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-031",
+    "title": "Supabase tables without row-level security",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.supabase_rls",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-032",
+    "title": "Open Firebase security rules",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.firebase_rules",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-033",
+    "title": "No rate limiting on authentication",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.auth_rate_limit",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-034",
+    "title": "Dependencies with known vulnerabilities",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.dependencies",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      },
+      {
+        "name": "OSV vulnerability database",
+        "jurisdiction": "INTL",
+        "url": "https://osv.dev"
+      }
+    ]
+  },
+  {
+    "id": "SEC-022",
+    "title": "Third-party scripts loaded without integrity checks",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "appsec.missing_sri",
+    "lawRefCount": 5,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-022 flags a public CDN script without SRI and accepts integrity metadata",
+    "negativeTest": "SEC-022 flags a public CDN script without SRI and accepts integrity metadata",
+    "laws": [
+      {
+        "name": "MDN: Subresource Integrity",
+        "jurisdiction": "INTL",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity"
+      },
+      {
+        "name": "OWASP Top 10: Software and Data Integrity Failures",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-023",
+    "title": "Script loaded from a known-compromised domain",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "appsec.compromised_cdn",
+    "lawRefCount": 5,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-023 flags a script from a known compromised CDN",
+    "negativeTest": "SEC-023 flags a script from a known compromised CDN",
+    "laws": [
+      {
+        "name": "Sansec: polyfill.io supply chain attack (2024)",
+        "jurisdiction": "INTL",
+        "url": "https://sansec.io/research/polyfill-supply-chain-attack"
+      },
+      {
+        "name": "OWASP Top 10: Software and Data Integrity Failures",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-024",
+    "title": "Weak or unsafe JSON Web Tokens",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "appsec.jwt",
+    "lawRefCount": 5,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-024 flags an unsigned JWT but accepts an ordinary public page",
+    "negativeTest": "SEC-024 flags an unsigned JWT but accepts an ordinary public page",
+    "laws": [
+      {
+        "name": "OWASP JSON Web Token Cheat Sheet",
+        "jurisdiction": "INTL",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html"
+      },
+      {
+        "name": "OWASP Top 10: Identification and Authentication Failures",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-025",
+    "title": "Subdomain may be open to takeover",
+    "category": "security",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "dns",
+    "detector": "appsec.subdomain_takeover",
+    "lawRefCount": 5,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-025 identifies a dangling DNS target and ignores a healthy subdomain",
+    "negativeTest": "SEC-025 identifies a dangling DNS target and ignores a healthy subdomain",
+    "laws": [
+      {
+        "name": "MDN: Subdomain takeovers",
+        "jurisdiction": "INTL",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Subdomain_takeovers"
+      },
+      {
+        "name": "can-i-take-over-xyz (service fingerprints)",
+        "jurisdiction": "INTL",
+        "url": "https://github.com/EdOverflow/can-i-take-over-xyz"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-026",
+    "title": "Prices or totals sent from the browser",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "appsec.client_price",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": [
+      {
+        "name": "OWASP: Business logic vulnerabilities",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-community/vulnerabilities/Business_logic_vulnerability"
+      },
+      {
+        "name": "OWASP Top 10: Insecure Design",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/Top10/A04_2021-Insecure_Design/"
+      }
+    ]
+  },
+  {
+    "id": "SEC-027",
+    "title": "Redirect parameter accepts full URLs (possible open redirect)",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "appsec.open_redirect",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-027 flags a full external redirect URL and accepts a same-site path",
+    "negativeTest": "SEC-027 flags a full external redirect URL and accepts a same-site path",
+    "laws": [
+      {
+        "name": "OWASP Unvalidated Redirects and Forwards Cheat Sheet",
+        "jurisdiction": "INTL",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+      },
+      {
+        "name": "OWASP Top 10: Broken Access Control",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/Top10/A01_2021-Broken_Access_Control/"
+      }
+    ]
+  },
+  {
+    "id": "SEC-028",
+    "title": "Phone verification form with no bot protection (SMS pumping risk)",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "appsec.sms_pumping",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "SEC-028 flags phone verification without bot protection",
+    "negativeTest": "SEC-028 flags phone verification without bot protection",
+    "laws": [
+      {
+        "name": "Twilio: preventing SMS pumping / toll fraud",
+        "jurisdiction": "INTL",
+        "url": "https://www.twilio.com/docs/verify/preventing-toll-fraud"
+      },
+      {
+        "name": "OWASP: Business logic vulnerabilities",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-community/vulnerabilities/Business_logic_vulnerability"
+      }
+    ]
+  },
+  {
+    "id": "SEC-029",
+    "title": "Database or storage readable with your public key",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "verified",
+    "detector": "appsec.backend_exposure",
+    "lawRefCount": 5,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires verified ownership and a verified-mode scan; passive fixtures cannot establish ownership.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires verified ownership and a verified-mode scan; passive fixtures cannot establish ownership.",
+    "laws": [
+      {
+        "name": "Supabase: Row Level Security",
+        "jurisdiction": "INTL",
+        "url": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+      },
+      {
+        "name": "Firebase: fix insecure security rules",
+        "jurisdiction": "INTL",
+        "url": "https://firebase.google.com/docs/rules/insecure-rules"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-040",
+    "title": "Source code or config folder publicly downloadable",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "verified",
+    "detector": "appsec.verified_exposures",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires verified ownership and a verified-mode scan; passive fixtures cannot establish ownership.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires verified ownership and a verified-mode scan; passive fixtures cannot establish ownership.",
+    "laws": [
+      {
+        "name": "OWASP Top 10: Security Misconfiguration",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/Top10/A05_2021-Security_Misconfiguration/"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-035",
+    "title": "Login can be skipped by sending a header",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.sec-035",
+    "lawRefCount": 5,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "OWASP Top 10: Identification and Authentication Failures",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/Top10/A07_2021-Identification_and_Authentication_Failures/"
+      },
+      {
+        "name": "CVE-2025-29927 (Next.js middleware bypass via header)",
+        "jurisdiction": "INTL",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29927"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-036",
+    "title": "Checkout trusts prices from the browser",
+    "category": "security",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.sec-036",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "OWASP: Business logic vulnerabilities",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-community/vulnerabilities/Business_logic_vulnerability"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-037",
+    "title": "Discount codes can be reused or stacked",
+    "category": "security",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.sec-037",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "OWASP: Business logic vulnerabilities",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-community/vulnerabilities/Business_logic_vulnerability"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-038",
+    "title": "SMS or email sending endpoint without rate limits",
+    "category": "security",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.sec-038",
+    "lawRefCount": 5,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "Twilio: preventing SMS pumping / toll fraud",
+        "jurisdiction": "INTL",
+        "url": "https://www.twilio.com/docs/verify/preventing-toll-fraud"
+      },
+      {
+        "name": "OWASP: Business logic vulnerabilities",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-community/vulnerabilities/Business_logic_vulnerability"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-039",
+    "title": "File download or upload path built from user input",
+    "category": "security",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.sec-039",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "OWASP: Path Traversal",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/www-community/attacks/Path_Traversal"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-042",
+    "title": "Server fetches URLs supplied by users (SSRF)",
+    "category": "security",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.sec-042",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "OWASP SSRF Prevention Cheat Sheet",
+        "jurisdiction": "INTL",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-043",
+    "title": "Password-reset links built from the Host header",
+    "category": "security",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.sec-043",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "OWASP Forgot Password Cheat Sheet",
+        "jurisdiction": "INTL",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-044",
+    "title": "Login or reset reveals whether an account exists",
+    "category": "security",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.sec-044",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "OWASP Authentication Cheat Sheet",
+        "jurisdiction": "INTL",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-045",
+    "title": "JWTs not verified properly on the server",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.sec-045",
+    "lawRefCount": 4,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "OWASP JSON Web Token Cheat Sheet",
+        "jurisdiction": "INTL",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "SEC-046",
+    "title": "Database admin key used in browser code",
+    "category": "security",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "repo",
+    "detector": "repo.sec-046",
+    "lawRefCount": 5,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.",
+    "laws": [
+      {
+        "name": "Supabase: Row Level Security",
+        "jurisdiction": "INTL",
+        "url": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+      },
+      {
+        "name": "OWASP Top 10: Broken Access Control",
+        "jurisdiction": "INTL",
+        "url": "https://owasp.org/Top10/A01_2021-Broken_Access_Control/"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "FTC Safeguards Rule, 16 CFR 314",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-314"
+      }
+    ]
+  },
+  {
+    "id": "PAY-001",
+    "title": "Card details collected directly on your page",
+    "category": "payments",
+    "severity": "critical",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "payments.raw_card_fields",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PAY-001 flags direct card-number collection",
+    "negativeTest": "PAY-001 flags direct card-number collection",
+    "laws": [
+      {
+        "name": "PCI DSS (PCI Security Standards Council)",
+        "jurisdiction": "INTL",
+        "url": "https://www.pcisecuritystandards.org/document_library/"
+      },
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 32 (security of processing)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/32"
+      }
+    ]
+  },
+  {
+    "id": "PAY-002",
+    "title": "Products may be restricted by your payment provider",
+    "category": "payments",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "payments.restricted_business",
+    "lawRefCount": 1,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PAY-002 flags a payment provider alongside restricted product copy",
+    "negativeTest": "PAY-002 flags a payment provider alongside restricted product copy",
+    "laws": [
+      {
+        "name": "Stripe restricted businesses list",
+        "jurisdiction": "US",
+        "url": "https://stripe.com/legal/restricted-businesses"
+      }
+    ]
+  },
+  {
+    "id": "PAY-003",
+    "title": "Investment or money-making claims without risk warnings",
+    "category": "payments",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "US",
+      "EU"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "payments.finprom",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PAY-003 flags investment claims without risk wording",
+    "negativeTest": "PAY-003 flags investment claims without risk wording",
+    "laws": [
+      {
+        "name": "Financial Services and Markets Act 2000",
+        "ref": "s.21 (financial promotions)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2000/8/section/21"
+      },
+      {
+        "name": "FCA: financial promotions and adverts",
+        "jurisdiction": "UK",
+        "url": "https://www.fca.org.uk/firms/financial-promotions-adverts"
+      },
+      {
+        "name": "FTC Act §5 (unfair or deceptive practices)",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/legal-library/browse/statutes/federal-trade-commission-act"
+      }
+    ]
+  },
+  {
+    "id": "PAY-004",
+    "title": "Buy-now-pay-later shown without credit wording",
+    "category": "payments",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "US"
+    ],
+    "packs": [
+      "ecommerce"
+    ],
+    "detectionMethod": "passive",
+    "detector": "payments.bnpl",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PAY-004 flags BNPL messaging without credit information",
+    "negativeTest": "PAY-004 flags BNPL messaging without credit information",
+    "laws": [
+      {
+        "name": "FCA Handbook CONC 3 (credit promotions)",
+        "jurisdiction": "UK",
+        "url": "https://www.handbook.fca.org.uk/handbook/CONC/3/"
+      },
+      {
+        "name": "UK CAP Code (non-broadcast advertising)",
+        "jurisdiction": "UK",
+        "url": "https://www.asa.org.uk/codes-and-rulings/advertising-codes/non-broadcast-code.html"
+      }
+    ]
+  },
+  {
+    "id": "PAY-005",
+    "title": "Prize draw or competition without a free entry route",
+    "category": "payments",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "payments.prize_draw",
+    "lawRefCount": 1,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PAY-005 flags paid prize-draw entry without a free route",
+    "negativeTest": "PAY-005 flags paid prize-draw entry without a free route",
+    "laws": [
+      {
+        "name": "Gambling Act 2005",
+        "ref": "s.14 and Sch. 2 (lotteries, free draws)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2005/19/section/14"
+      }
+    ]
+  },
+  {
+    "id": "HLT-001",
+    "title": "Health or medical claims about products",
+    "category": "health",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "health.medical_claims",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "HLT-001 flags a medical claim made for a supplement",
+    "negativeTest": "HLT-001 flags a medical claim made for a supplement",
+    "laws": [
+      {
+        "name": "CAP Code section 12 (medicines, medical devices, health)",
+        "jurisdiction": "UK",
+        "url": "https://www.asa.org.uk/type/non_broadcast/code_section/12.html"
+      },
+      {
+        "name": "FDA structure/function claims",
+        "jurisdiction": "US",
+        "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/structurefunction-claims"
+      },
+      {
+        "name": "FTC Health Products Compliance Guidance",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance"
+      }
+    ]
+  },
+  {
+    "id": "HLT-002",
+    "title": "Health data collected without specific consent",
+    "category": "health",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US",
+      "US-STATE"
+    ],
+    "packs": [
+      "health"
+    ],
+    "detectionMethod": "passive",
+    "detector": "health.health_data_consent",
+    "lawRefCount": 5,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "HLT-002 flags health-data collection without explicit consent",
+    "negativeTest": "HLT-002 flags health-data collection without explicit consent",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 9 (special category data)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/9"
+      },
+      {
+        "name": "EU GDPR",
+        "ref": "Art. 9 (special category data)",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      },
+      {
+        "name": "Washington My Health My Data Act",
+        "jurisdiction": "US-STATE",
+        "url": "https://www.atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy"
+      },
+      {
+        "name": "HIPAA (HHS guidance)",
+        "jurisdiction": "US",
+        "url": "https://www.hhs.gov/hipaa/for-professionals/index.html"
+      },
+      {
+        "name": "FTC Health Breach Notification Rule, 16 CFR 318",
+        "jurisdiction": "US",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-318"
+      }
+    ]
+  },
+  {
+    "id": "HLT-003",
+    "title": "Health or therapy tool without 'not medical advice' and crisis signposting",
+    "category": "health",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "health"
+    ],
+    "detectionMethod": "passive",
+    "detector": "health.no_medical_disclaimer",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "HLT-003 flags a telehealth feature without a medical disclaimer",
+    "negativeTest": "HLT-003 flags a telehealth feature without a medical disclaimer",
+    "laws": [
+      {
+        "name": "CAP Code section 12 (medicines, medical devices, health)",
+        "jurisdiction": "UK",
+        "url": "https://www.asa.org.uk/type/non_broadcast/code_section/12.html"
+      },
+      {
+        "name": "FTC Health Products Compliance Guidance",
+        "jurisdiction": "US",
+        "url": "https://www.ftc.gov/business-guidance/resources/health-products-compliance-guidance"
+      },
+      {
+        "name": "California SB 243 (companion chatbots)",
+        "jurisdiction": "US-STATE",
+        "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB243"
+      }
+    ]
+  },
+  {
+    "id": "IP-001",
+    "title": "Images hotlinked from stock libraries",
+    "category": "ip",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ip.stock_images",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "IP-001 flags an image served from a stock-library host",
+    "negativeTest": "IP-001 flags an image served from a stock-library host",
+    "laws": [
+      {
+        "name": "Copyright, Designs and Patents Act 1988",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/1988/48/contents"
+      },
+      {
+        "name": "US Copyright Act, 17 U.S.C. §106",
+        "jurisdiction": "US",
+        "url": "https://www.law.cornell.edu/uscode/text/17/106"
+      }
+    ]
+  },
+  {
+    "id": "IP-002",
+    "title": "Wording suggests endorsement by a well-known brand",
+    "category": "ip",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "IP-002 flags an asserted brand partnership",
+    "negativeTest": "IP-002 ignores a product compatibility statement",
+    "laws": [
+      {
+        "name": "Trade Marks Act 1994",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/1994/26/contents"
+      },
+      {
+        "name": "Lanham Act, 15 U.S.C. §1125 (false endorsement, cybersquatting)",
+        "jurisdiction": "US",
+        "url": "https://www.law.cornell.edu/uscode/text/15/1125"
+      },
+      {
+        "name": "DMCC Act 2024",
+        "ref": "Sch. 20 (banned practices)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2024/13/schedule/20"
+      }
+    ]
+  },
+  {
+    "id": "IP-003",
+    "title": "Commercial fonts self-hosted — check the licence",
+    "category": "ip",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ip.font_licence",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "IP-003 flags a self-hosted commercial font declaration",
+    "negativeTest": "IP-003 flags a self-hosted commercial font declaration",
+    "laws": [
+      {
+        "name": "Copyright, Designs and Patents Act 1988",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/1988/48/contents"
+      },
+      {
+        "name": "US Copyright Act, 17 U.S.C. §106",
+        "jurisdiction": "US",
+        "url": "https://www.law.cornell.edu/uscode/text/17/106"
+      }
+    ]
+  },
+  {
+    "id": "IP-004",
+    "title": "Domain name close to a well-known trademark",
+    "category": "ip",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "ip.trademark_domain",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "IP-004 flags a brand-containing domain but ignores a neutral domain",
+    "negativeTest": "IP-004 flags a brand-containing domain but ignores a neutral domain",
+    "laws": [
+      {
+        "name": "Trade Marks Act 1994",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/1994/26/contents"
+      },
+      {
+        "name": "Lanham Act, 15 U.S.C. §1125 (false endorsement, cybersquatting)",
+        "jurisdiction": "US",
+        "url": "https://www.law.cornell.edu/uscode/text/15/1125"
+      }
+    ]
+  },
+  {
+    "id": "IP-005",
+    "title": "Text that may be copied from other sites",
+    "category": "ip",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "verified",
+    "detector": "ip.duplicate_content",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "needs-review only",
+    "coverageStatus": "untestable offline (Requires verified ownership and a verified-mode scan; passive fixtures cannot establish ownership.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Requires verified ownership and a verified-mode scan; passive fixtures cannot establish ownership.",
+    "laws": [
+      {
+        "name": "Copyright, Designs and Patents Act 1988",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/1988/48/contents"
+      },
+      {
+        "name": "US Copyright Act, 17 U.S.C. §106",
+        "jurisdiction": "US",
+        "url": "https://www.law.cornell.edu/uscode/text/17/106"
+      }
+    ]
+  },
+  {
+    "id": "PLT-001",
+    "title": "App listing requirements: privacy policy or account deletion missing",
+    "category": "platform",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "platform.app_store",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PLT-001 flags an app link without policy and deletion information",
+    "negativeTest": "PLT-001 flags an app link without policy and deletion information",
+    "laws": [
+      {
+        "name": "Apple App Review Guidelines 5.1.1",
+        "jurisdiction": "US",
+        "url": "https://developer.apple.com/app-store/review/guidelines/#data-collection-and-storage"
+      },
+      {
+        "name": "Google Play account deletion requirements",
+        "jurisdiction": "US",
+        "url": "https://support.google.com/googleplay/android-developer/answer/13327111"
+      },
+      {
+        "name": "Google Play Data safety section",
+        "jurisdiction": "US",
+        "url": "https://support.google.com/googleplay/android-developer/answer/10787469"
+      }
+    ]
+  },
+  {
+    "id": "PLT-002",
+    "title": "Wording that breaks ad platform policies",
+    "category": "platform",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "PLT-002 flags a guaranteed-income claim",
+    "negativeTest": "PLT-002 ignores neutral program information",
+    "laws": [
+      {
+        "name": "Google Ads policies",
+        "jurisdiction": "US",
+        "url": "https://support.google.com/adspolicy/answer/6008942"
+      },
+      {
+        "name": "Meta Advertising Standards",
+        "jurisdiction": "US",
+        "url": "https://transparency.meta.com/policies/ad-standards/"
+      }
+    ]
+  },
+  {
+    "id": "EMP-001",
+    "title": "Job adverts with potentially discriminatory wording",
+    "category": "employment",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "US",
+      "EU"
+    ],
+    "packs": [
+      "employment"
+    ],
+    "detectionMethod": "passive",
+    "detector": "text.pattern",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "EMP-001 flags age-coded job wording",
+    "negativeTest": "EMP-001 ignores inclusive job wording",
+    "laws": [
+      {
+        "name": "Equality Act 2010",
+        "ref": "s.39 (employees and applicants)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/39"
+      },
+      {
+        "name": "EEOC: prohibited employment policies and practices",
+        "jurisdiction": "US",
+        "url": "https://www.eeoc.gov/prohibited-employment-policiespractices"
+      }
+    ]
+  },
+  {
+    "id": "EMP-002",
+    "title": "Job adverts without a salary range",
+    "category": "employment",
+    "severity": "low",
+    "jurisdictions": [
+      "US-STATE",
+      "EU"
+    ],
+    "packs": [
+      "employment"
+    ],
+    "detectionMethod": "passive",
+    "detector": "employment.no_salary",
+    "lawRefCount": 3,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "EMP-002 flags a job listing without pay information",
+    "negativeTest": "EMP-002 flags a job listing without pay information",
+    "laws": [
+      {
+        "name": "California Labor Code §432.3 (pay scales in job postings)",
+        "jurisdiction": "US-STATE",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=LAB&sectionNum=432.3"
+      },
+      {
+        "name": "Colorado Equal Pay for Equal Work Act",
+        "jurisdiction": "US-STATE",
+        "url": "https://cdle.colorado.gov/equal-pay-for-equal-work-act"
+      },
+      {
+        "name": "EU Pay Transparency Directive (EU) 2023/970",
+        "jurisdiction": "EU",
+        "url": "https://eur-lex.europa.eu/eli/dir/2023/970/oj"
+      }
+    ]
+  },
+  {
+    "id": "EMP-003",
+    "title": "No modern slavery statement",
+    "category": "employment",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "questionnaire",
+    "detector": "employment.modern_slavery",
+    "lawRefCount": 1,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "EMP-003 flags a missing modern slavery statement for a large business",
+    "negativeTest": "EMP-003 accepts a linked modern slavery statement",
+    "laws": [
+      {
+        "name": "Modern Slavery Act 2015",
+        "ref": "s.54 (transparency in supply chains)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/ukpga/2015/30/section/54"
+      }
+    ]
+  },
+  {
+    "id": "OPS-001",
+    "title": "Links to policy pages are broken",
+    "category": "site_health",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "site_health.broken_policy_links",
+    "lawRefCount": 2,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "OPS-001 flags broken policy links and accepts healthy pages",
+    "negativeTest": "OPS-001 flags broken policy links and accepts healthy pages",
+    "laws": [
+      {
+        "name": "UK GDPR",
+        "ref": "Art. 13–14 (right to be informed)",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/eur/2016/679/article/13"
+      },
+      {
+        "name": "Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013",
+        "jurisdiction": "UK",
+        "url": "https://www.legislation.gov.uk/uksi/2013/3134/contents"
+      }
+    ]
+  },
+  {
+    "id": "OPS-002",
+    "title": "JavaScript errors on page load",
+    "category": "site_health",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "browser",
+    "detector": "site_health.console_errors",
+    "lawRefCount": 0,
+    "fetchOnlyStatus": "browser-only",
+    "coverageStatus": "untestable offline (Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.)",
+    "positiveTest": null,
+    "negativeTest": null,
+    "untestableOffline": "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.",
+    "laws": []
+  },
+  {
+    "id": "OPS-003",
+    "title": "Homepage is slow to respond",
+    "category": "site_health",
+    "severity": "low",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "site_health.slow",
+    "lawRefCount": 0,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "OPS-003 flags a slow TTFB and accepts a fast response",
+    "negativeTest": "OPS-003 flags a slow TTFB and accepts a fast response",
+    "laws": []
+  },
+  {
+    "id": "OPS-004",
+    "title": "No mobile viewport set",
+    "category": "site_health",
+    "severity": "medium",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "site_health.viewport",
+    "lawRefCount": 0,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "negativeTest": "finds natural issues on the bad shop that are absent from the good shop",
+    "laws": []
+  },
+  {
+    "id": "OPS-005",
+    "title": "Homepage returns an error",
+    "category": "site_health",
+    "severity": "high",
+    "jurisdictions": [
+      "UK",
+      "EU",
+      "US"
+    ],
+    "packs": [
+      "core"
+    ],
+    "detectionMethod": "passive",
+    "detector": "site_health.home_status",
+    "lawRefCount": 0,
+    "fetchOnlyStatus": "runs",
+    "coverageStatus": "positive+negative",
+    "positiveTest": "OPS-005 flags a failed homepage response and accepts HTTP 200",
+    "negativeTest": "OPS-005 flags a failed homepage response and accepts HTTP 200",
+    "laws": []
+  }
+]
