@@ -5,6 +5,7 @@ import { ABSENCE_CHECKS, BROWSER_ONLY } from "../src/engine";
 import { RULES } from "../src/rules";
 import type { LawRef, Rule } from "../src/types";
 import { RULE_COVERAGE_MANIFEST } from "../test/rule-coverage.manifest";
+import { markdownTableCell } from "./markdown";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const docsDir = path.join(root, "docs");
@@ -103,7 +104,7 @@ const rules: RuleDocumentation[] = RULES.map((rule) => {
   };
 });
 
-const cell = (value: string) => value.replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ");
+const cell = markdownTableCell;
 const coveredTestable = rules.filter((rule) => !rule.untestableOffline && rule.positiveTest && rule.negativeTest).length;
 const testableCount = rules.filter((rule) => !rule.untestableOffline).length;
 const untestableCount = rules.length - testableCount;

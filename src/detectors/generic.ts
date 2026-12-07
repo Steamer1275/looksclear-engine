@@ -1,5 +1,6 @@
 import type { Finding, Rule, Severity } from "../types";
 import { findClaim, finding, snippetAround, type ScanContext } from "../engine/context";
+import { allowsUnsafeInlineAndEval } from "../engine/csp";
 import type { PageKind } from "../engine/page";
 
 export type Detector = (ctx: ScanContext, rule: Rule) => Finding[] | Promise<Finding[]>;
@@ -74,7 +75,7 @@ export const headerMissing: Detector = (ctx, rule) => {
   if (header === "content-security-policy") {
     if (h["content-security-policy"]) {
       const csp = h["content-security-policy"];
-      if (/script-src[^;]*'unsafe-eval'/i.test(csp) && /script-src[^;]*'unsafe-inline'/i.test(csp) && !/'nonce-|'strict-dynamic'/i.test(csp)) {
+      if (allowsUnsafeInlineAndEval(csp)) {
         return [finding(rule, [{ url: ctx.home.finalUrl, snippet: csp.slice(0, 200), detail: "CSP allows both 'unsafe-inline' and 'unsafe-eval' scripts, which removes most of its protection." }], { severity: "low", note: "A CSP is present but weak." })];
       }
       return [];

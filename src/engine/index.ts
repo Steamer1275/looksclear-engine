@@ -41,9 +41,11 @@ export function isBotChallenge(status: number, headers: Record<string, string | 
   if (status === 200) {
     if (Buffer.byteLength(body, "utf8") >= 16 * 1024) return false;
     if (!/_incapsula_resource|cf-chl-|cf_chl_opt|captcha-delivery\.com|px-captcha|errors\.edgesuite\.net|akamai(?:ghost|bot)\b/i.test(body)) return false;
+    // As in the HTML tokenizer, a tag name ends at whitespace, "/" or ">": `</script >`, `</SCRIPT>` and
+    // `</script foo>` all close a script, while `<script-data>` and `</scripts>` are other tags.
     const visibleText = body
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, " ")
-      .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, " ")
+      .replace(/<script(?:[\t\n\f\r /][^>]*)?>[\s\S]*?<\/script(?:[\t\n\f\r /][^>]*)?>/gi, " ")
+      .replace(/<style(?:[\t\n\f\r /][^>]*)?>[\s\S]*?<\/style(?:[\t\n\f\r /][^>]*)?>/gi, " ")
       .replace(/<!--[\s\S]*?-->/g, " ")
       .replace(/<[^>]*>/g, " ")
       .replace(/&(?:#\d+|#x[\da-f]+|[a-z][\w-]*);/gi, " ")
