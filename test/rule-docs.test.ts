@@ -57,8 +57,12 @@ describe("rule documentation table cells", () => {
   });
 
   it("would split cells if backslashes were not escaped first, as before the fix", () => {
-    const previous = (value: string) => value.replace(/\|/g, "\\|");
-    expect(readRow(`| ${previous("a\\|b")} | c |`)).not.toEqual(["a\\|b", "c"]);
+    // The row the previous pipe-only escaping wrote for the cells `a\|b` and `c`. It added a
+    // backslash before the pipe but not before the backslash already there, so the two
+    // backslashes pair up and leave the pipe bare.
+    const previousRow = "| a\\\\|b | c |";
+    expect(readRow(previousRow)).toEqual(["a\\", "b", "c"]);
+    expect(row("a\\|b", "c")).not.toBe(previousRow);
     expect(readRow(row("a\\|b", "c"))).toEqual(["a\\|b", "c"]);
   });
 });
