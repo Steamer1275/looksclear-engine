@@ -14,7 +14,7 @@ LooksClear Engine checks public website evidence and reports potential risks. It
 
 - `scanWebsite()` API and `looksclear` CLI. Both are passive: they read public pages and assets, and never log in or type into forms. With `--browser`, the only interaction is clicking cookie-banner buttons to test consent.
 - 147 rule definitions across UK, EU, and US jurisdictions, with evidence, severity, confidence, and a 0–100 score. 129 have a built-in detector in this package; the other 18 (17 repository-scan rules and IP-005) are published as definitions only. 116 rules can be tested offline, and all 116 have positive and negative tests ([rule catalog](docs/rules.md)). How many rules a scan checks depends on jurisdictions, packs, site signals and mode.
-- SSRF protection on every request: private, loopback, link-local and metadata addresses are refused at connection time and on every redirect.
+- SSRF protection on every request to the target: private, loopback, link-local and metadata addresses are refused at connection time and on every redirect.
 - Optional browser, accessibility, and AI policy integrations, all off by default.
 - Extensible rule and detector plugins with per-rule timeouts.
 

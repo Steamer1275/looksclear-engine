@@ -172,7 +172,9 @@ finding(rule: Rule, evidence: Evidence[], options?: Partial<Omit<Finding, "ruleI
 
 ### Verified mode
 
-`mode: "passive"` behaves like `scanWebsite`. `mode: "verified"` is for services that have already proved the requester controls the target. It raises the request budget from 70 to 120 and the page limit from 14 to 30, runs the three `verified`-method rules (SEC-029, SEC-040, IP-005), and adds these active, read-only probes:
+`mode: "passive"` behaves like `scanWebsite`. `mode: "verified"` is for services that have already proved the requester controls the target. It raises the request budget from 70 to 120 and the page limit from 14 to 30, runs the two `verified`-method rules that have built-in detectors (SEC-029 and SEC-040), and adds these active, read-only probes. IP-005 is also a `verified`-method rule, but this package has no detector for it, so it never runs.
+
+The probes are:
 
 - a request carrying a harmless `.invalid` redirect-test URL, to confirm open redirects;
 - GET requests for `/.git/HEAD`, `/.git/config`, `/.env`, `/.env.local`, `/.env.production`, `/.svn/entries` and `/.DS_Store` (contents are matched in memory, never stored);
