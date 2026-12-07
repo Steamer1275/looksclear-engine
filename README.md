@@ -20,25 +20,29 @@ LooksClear Engine checks public website evidence and reports potential risks. It
 
 ## Project status
 
-This is the first public release (`0.1.x`). The engine was extracted from the scanner behind the hosted LooksClear service, but it is new as a standalone package: expect API changes before 1.0, and see [versioning](docs/versioning.md) for what counts as breaking. Bug reports and false-positive reports are welcome.
+This is a pre-release snapshot of `0.1.0`: the source is public, but the package has not been published to npm yet and no release has been tagged. The engine was extracted from the scanner behind the hosted LooksClear service, but it is new as a standalone package: expect API changes before 1.0, and see [versioning](docs/versioning.md) for what counts as breaking. Bug reports and false-positive reports are welcome.
 
 ## Install
 
-```sh
-npm install @looksclear/engine
-```
-
 Requires Node.js 22.19.0 or later. Optional integrations are off by default.
 
-From source:
+Until the first npm release, build and pack the package from source:
 
 ```sh
 git clone https://github.com/Steamer1275/looksclear-engine.git
 cd looksclear-engine
 npm ci
 npm run build
-npm pack
+npm pack            # writes looksclear-engine-0.1.0.tgz
 ```
+
+Then install the tarball in your own project:
+
+```sh
+npm install /path/to/looksclear-engine/looksclear-engine-0.1.0.tgz
+```
+
+Once a release is published, this will become `npm install @looksclear/engine`.
 
 ## Quick start
 
@@ -48,7 +52,7 @@ Start a small local fixture in one terminal:
 node -e 'require("node:http").createServer((_,res)=>{res.writeHead(200,{"content-type":"text/html"});res.end("<!doctype html><html lang=en><head><title>Demo</title><meta name=viewport content=\"width=device-width\"></head><body><main><h1>Demo site</h1></main></body></html>")}).listen(4173,"127.0.0.1")'
 ```
 
-Then run this in another terminal from a project where the package is installed:
+Then run this in another terminal from a project where the package is installed (see [Install](#install)):
 
 ```sh
 node --input-type=module -e 'import { scanWebsite } from "@looksclear/engine"; const result=await scanWebsite("http://127.0.0.1:4173",{allowPrivateTargets:true}); console.log(result.score,result.issues.map(({ruleId,title})=>({ruleId,title})))'
@@ -182,7 +186,10 @@ Tests use local fixture servers. See [CONTRIBUTING.md](CONTRIBUTING.md) for rule
 
 ## Contributing, security, and licence
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+- Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Use the issue templates for bugs, false positives and new rules.
+- Security: report vulnerabilities privately through [GitHub private vulnerability reporting](https://github.com/Steamer1275/looksclear-engine/security/advisories/new) or `security@looksclear.com`, as described in [SECURITY.md](SECURITY.md). Please don't open public issues for vulnerabilities.
+- Maintainer: the project is maintained by the LooksClear founder ([@Steamer1275](https://github.com/Steamer1275)). It is a small project, so response times are best effort.
+- Roadmap: see [ROADMAP.md](ROADMAP.md).
 
 Released under the [MIT licence](LICENSE). Copyright (c) 2026 LooksClear. Third-party attributions are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 

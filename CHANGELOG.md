@@ -24,6 +24,9 @@ First public release of the LooksClear scanning engine as a standalone MIT-licen
 - Overall scan timeout (default 120 s), per-request timeout (12 s), body-size, redirect and request-count limits. A timed-out scan fails rather than returning a partial score.
 - `runScan` rejects verified mode without `ownershipVerified: true`, and rejects unknown modes, before making any request.
 
+### Documentation
+- README states that `0.1.0` is not yet on npm, documents installing from a locally packed tarball, and lists the maintainer, security-reporting routes and roadmap.
+
 ### Fixed (during release preparation)
 - Only `192.0.0.0/24` and `192.0.2.0/24` are treated as special-purpose. Previously all of `192.0.0.0/16` was refused, which blocked ordinary public sites in that range.
 - The Azure platform address `168.63.129.16` is now refused as a scan target.
