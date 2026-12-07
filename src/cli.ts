@@ -1,6 +1,12 @@
+import { readFileSync } from "node:fs";
 import { ALL_PACKS, scanWebsite } from "./index";
 import type { JurisdictionFilter, RulePack, Severity } from "./types";
-import packageInfo from "../package.json" with { type: "json" };
+
+/** Read the version at run time so the CLI bundle does not embed the whole package manifest. */
+function packageVersion(): string {
+  const manifest = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version?: unknown };
+  return typeof manifest.version === "string" ? manifest.version : "unknown";
+}
 
 const HELP = `Usage: looksclear <url> [options]
 
@@ -37,7 +43,7 @@ async function main(): Promise<void> {
     return;
   }
   if (args.includes("--version")) {
-    console.log(packageInfo.version);
+    console.log(packageVersion());
     return;
   }
 

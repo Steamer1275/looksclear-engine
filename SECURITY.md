@@ -47,7 +47,7 @@ Some checks contact other services:
 - SEC-014 sends up to eight detected front-end library name/version pairs, labelled with the npm ecosystem, to `api.osv.dev`. There is currently no option to disable this lookup.
 - Verified-mode subdomain checks send the target's registrable domain to `crt.sh` to search certificate-transparency records.
 - If the target has no HSTS header and the bundled preload data cannot answer, the target hostname and registrable domain are queried at `hstspreload.org`.
-- In verified mode, if target code exposes a Supabase project URL and public key, the scanner sends that public key to its project API to check API metadata, storage buckets, and up to 25 tables with a one-row limit. If target code exposes a Firebase database URL or project identifier, it makes a shallow read request to that database. Responses are checked in memory and are not included in findings.
+- In verified mode, if target code exposes a Supabase project URL and public key, the scanner sends that public key to its project API to check API metadata, storage buckets, and up to 25 tables with a one-row limit. If target code exposes a Firebase database URL or project identifier, it makes a shallow read request to that database. Row and database contents are checked in memory and are not stored; findings name only the readable tables, listable storage buckets or readable database host.
 - If a privacy policy is found, AI policy reading is explicitly enabled, and the operator has configured an Anthropic API key, the policy URL and text (up to 300,000 characters) are sent to Anthropic.
 
 ### AI mode
@@ -56,4 +56,8 @@ AI mode sends privacy-policy text to Anthropic using the operator's key. Policy 
 
 ### Verified mode
 
-Run verified mode only after ownership of the target has been established.
+`scanWebsite()` and the CLI never use verified mode. Through `runScan()`, verified mode adds active, read-only probes (listed under "Outbound requests" above and in the [API reference](docs/api.md#verified-mode)) and is refused unless the caller passes `ownershipVerified: true`. The engine does not check ownership itself. Set that flag only after your application has proved that the person requesting the scan controls the target, for example with a DNS TXT record or an HTML meta tag, and never from user input alone.
+
+### Bot identity
+
+Requests identify as `LooksClearBot/1.0` and honour `robots.txt` for the `looksclearbot` token. By default the user agent links to this file. If you run the engine as a service, set `LOOKSCLEAR_BOT_INFO_URL` to your own scanning-policy page so site owners can contact you rather than this project.

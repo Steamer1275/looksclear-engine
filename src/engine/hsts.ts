@@ -3,8 +3,8 @@ import { USER_AGENT } from "./net";
 
 /**
  * HSTS preload status. Chromium's hand-maintained entries (Google, custom, whole TLDs) are bundled
- * in packages/engine/src/data/hsts-preload.json (refresh with scripts/sync-hsts-preload.ts); bulk entries
- * are looked up on hstspreload.org. `undefined` means we couldn't tell.
+ * in src/data/hsts-preload.json (provenance in THIRD_PARTY_NOTICES.md); bulk entries are looked up on
+ * hstspreload.org. `undefined` means we couldn't tell.
  */
 let bundled: { sub: Set<string>; exact: Set<string> } | null = null;
 function list() {

@@ -389,6 +389,12 @@ function packsFor(signals: Signals, allowed: RulePack[]): { run: RulePack[]; ava
 }
 
 export async function runScan(opts: ScanOptions): Promise<ScanResult> {
+  if (opts.mode !== "passive" && opts.mode !== "verified") {
+    throw new TypeError(`Unknown scan mode ${JSON.stringify(opts.mode)}; use "passive" or "verified".`);
+  }
+  if (opts.mode === "verified" && opts.ownershipVerified !== true) {
+    throw new TypeError('Verified mode sends active probes to the target and its backends. Pass ownershipVerified: true only after you have proved the requester controls the target.');
+  }
   const { rules, detectors } = pluginRegistries(opts);
   const extraRuleIds = new Set((opts.extraRules ?? []).map((rule) => rule.id));
   const ruleTimeoutMs = opts.ruleTimeoutMs ?? 10_000;

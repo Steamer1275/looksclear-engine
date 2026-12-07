@@ -1,6 +1,10 @@
 # Testing
 
-From the package root run `npm install`, `npm run typecheck`, `npm test`, `npm run build`, and `npm run examples:test`. Tests use loopback fixture servers from `test/helpers.ts` and do not intentionally access the public internet.
+From the package root run `npm ci`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `npm run examples:typecheck`, and `npm run test:package`. Tests use loopback fixture servers from `test/helpers.ts` and do not intentionally access the public internet. `npm run test:package` needs the npm registry or a warm npm cache, because it installs the packed tarball and its runtime dependencies into a scratch project.
+
+`npm test` includes the security regression suite (`test/security.test.ts`: address classification, DNS rebinding, redirect revalidation, the verified-mode gate and the bot user agent) and the browser-proxy suite. The Chromium tests need `node node_modules/playwright/cli.js install chromium`; locally they are skipped if Chromium cannot launch, and in CI they fail instead.
+
+`npm run test:package` checks the published file list, installs the tarball, imports the public API, runs a scan of a local page, compiles a NodeNext TypeScript consumer against the shipped declarations, and checks CLI exit codes.
 
 ## Fetch-only comparison summary
 

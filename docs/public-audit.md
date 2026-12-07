@@ -1,6 +1,6 @@
 # Public release snapshot audit
 
-This report describes the public `@looksclear/engine` 0.1.0 release snapshot.
+This report describes the public `@looksclear/engine` 0.1.0 release snapshot. The "Original export snapshot" section records the audit made when the package was exported from its original repository; the re-check above reflects the tree prepared for release.
 
 ## Source review
 
@@ -8,7 +8,11 @@ The source review searched for copyright and licence notices, adaptation referen
 
 Other source matches are rule or detector text about licensing and copyright, public legal/reference citations, generic phrases, and a lodash version-detection regex. The remaining files larger than 16 KB are TypeScript rule, detector, vendor, or engine source. The challenge fixtures use synthetic identifiers and content; the shop fixture uses `.example` domains.
 
-## Release snapshot
+## Release preparation re-check (2026-12-07)
+
+Before the first public push, the working tree and the single-commit history were scanned again for credential patterns (cloud, Anthropic, OpenAI, GitHub, npm, Slack, Stripe, Supabase secret and Google API keys, private-key headers, JWTs), personal email addresses, absolute Windows user paths and Supabase project URLs. There were two matches, both synthetic test fixtures in `test/rule-detectors.test.ts`: AWS's documented example access key (SEC-009 test) and an unsigned `alg: none` JWT whose payload holds only `sub` (SEC-024 test). The commit author uses a GitHub `noreply` address. The packed tarball contains 45 files (`dist/`, `package.json`, `README.md`, `LICENSE`, `CHANGELOG.md`, `SECURITY.md` and `THIRD_PARTY_NOTICES.md`) and no source, tests, scripts, CI files or env files; `npm run test:package` checks this on every CI run. Production dependencies are MIT, BSD-2-Clause or ISC licensed.
+
+## Original export snapshot
 
 The exported Git tree has 111 tracked files and one commit. Its tracked paths exactly match the `packages/engine` subtree at the source revision; no paths outside that package subtree are present. The package dry-run listed 45 files, with a compressed size of 332.3 kB and an unpacked size of 1.2 MB.
 

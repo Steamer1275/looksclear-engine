@@ -27,9 +27,11 @@ jobs:
       - run: npm ci
       - run: node node_modules/playwright/cli.js install --with-deps chromium
       - run: npm run typecheck
+      - run: npm run lint
       - run: npm test
       - run: npm run build
       - run: npm pack --dry-run
+      - run: npm run test:package
   publish:
     needs: verify
     runs-on: ubuntu-latest

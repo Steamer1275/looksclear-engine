@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetch as undiciFetch, Response } from "undici";
-import { scanWebsite } from "../src";
+import { runScan, scanWebsite } from "../src";
 import { ScanBlockedError } from "../src/engine";
 import { BlockedTargetError, guardedFetch, guardedLookup, HttpClient, InvalidUrlError, isLocalHostname, isPrivateAddress, normaliseTarget } from "../src/engine/net";
 
@@ -12,8 +12,11 @@ describe("private address classification", () => {
     "100.64.0.1",
     "169.254.169.254",
     "172.16.0.1",
+    "192.0.0.1",
+    "192.0.0.170",
     "192.0.2.1",
     "192.168.1.1",
+    "168.63.129.16",
     "198.18.0.1",
     "198.19.255.254",
     "198.51.100.1",
@@ -27,6 +30,7 @@ describe("private address classification", () => {
     "::ffff:7f00:1",
     "::7f00:1",
     "64:ff9b::7f00:1",
+    "64:ff9b:1::808:808",
     "2002:7f00:1::",
     "2001::1",
     "2001:db8::1",
@@ -44,7 +48,19 @@ describe("private address classification", () => {
     expect(isPrivateAddress(address), address).toBe(true);
   });
 
-  it.each(["8.8.8.8", "1.1.1.1", "2606:4700::1111", "::ffff:8.8.8.8", "::8.8.8.8", "64:ff9b::808:808"])("allows public address %s", (address) => {
+  it.each([
+    "8.8.8.8",
+    "1.1.1.1",
+    "2606:4700::1111",
+    "::ffff:8.8.8.8",
+    "::8.8.8.8",
+    "64:ff9b::808:808",
+    // 192.0.0.0/16 is mostly ordinary public space: only 192.0.0.0/24 and 192.0.2.0/24 are special-purpose.
+    "192.0.1.1",
+    "192.0.78.24",
+    "192.0.3.1",
+    "168.63.129.17",
+  ])("allows public address %s", (address) => {
     expect(isPrivateAddress(address), address).toBe(false);
   });
 
@@ -107,6 +123,25 @@ describe("connection-time SSRF checks", () => {
     expect(lookupCount).toBe(2);
   });
 
+  it("blocks a DNS answer that mixes public and private addresses", async () => {
+    const lookup = guardedLookup(false, async () => [
+      { address: "8.8.8.8", family: 4 },
+      { address: "10.0.0.5", family: 4 },
+    ]);
+    const error = await new Promise<NodeJS.ErrnoException | null>((resolve) => {
+      lookup("mixed.example", { all: false }, (err) => resolve(err));
+    });
+    expect(error).toBeInstanceOf(BlockedTargetError);
+  });
+
+  it("reports an empty DNS answer as not found instead of crashing", async () => {
+    const lookup = guardedLookup(false, async () => []);
+    const error = await new Promise<NodeJS.ErrnoException | null>((resolve) => {
+      lookup("empty.example", { all: false }, (err) => resolve(err));
+    });
+    expect(error?.code).toBe("ENOTFOUND");
+  });
+
   it("revalidates a public-looking redirect before following it", async () => {
     const fetcher = vi.fn<typeof undiciFetch>(async () => new Response(null, { status: 302, headers: { location: "http://127.0.0.1/private" } }));
     await expect(guardedFetch("http://8.8.8.8/start", false, {}, 500_000, fetcher)).rejects.toBeInstanceOf(BlockedTargetError);
@@ -117,5 +152,62 @@ describe("connection-time SSRF checks", () => {
     const fetcher = vi.fn<typeof undiciFetch>(async () => new Response(null, { status: 302, headers: { location: "/next" } }));
     await expect(guardedFetch("http://8.8.8.8/start", false, {}, 500_000, fetcher)).rejects.toThrow("Too many redirects");
     expect(fetcher).toHaveBeenCalledTimes(6);
+  });
+});
+
+describe("verified mode gate", () => {
+  const base = {
+    url: "https://example.com",
+    questionnaire: {},
+    jurisdictions: ["UK", "EU", "US"],
+    allowedPacks: [],
+    useBrowser: false,
+    useAI: false,
+  } satisfies Omit<import("../src").ScanOptions, "mode">;
+
+  it("refuses verified mode without an explicit ownership assertion, before any request", async () => {
+    const onRequest = vi.fn();
+    await expect(runScan({ ...base, mode: "verified", onRequest })).rejects.toThrow(TypeError);
+    await expect(runScan({ ...base, mode: "verified", ownershipVerified: false, onRequest })).rejects.toThrow(/ownershipVerified: true/);
+    expect(onRequest).not.toHaveBeenCalled();
+  });
+
+  it("refuses an unknown mode instead of falling back silently", async () => {
+    const onRequest = vi.fn();
+    await expect(runScan({ ...base, mode: "aggressive" as "passive", onRequest })).rejects.toThrow(/Unknown scan mode/);
+    expect(onRequest).not.toHaveBeenCalled();
+  });
+
+  it("still applies the private-target block when ownership is asserted", async () => {
+    await expect(runScan({ ...base, url: "http://127.0.0.1:1", mode: "verified", ownershipVerified: true })).rejects.toMatchObject({ name: "ScanBlockedError", reason: "private" });
+  });
+});
+
+describe("bot identity", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it("points site owners at the engine's own scanning notes by default", async () => {
+    vi.stubEnv("LOOKSCLEAR_BOT_INFO_URL", "");
+    vi.resetModules();
+    const { USER_AGENT, MOBILE_USER_AGENT } = await import("../src/engine/net");
+    expect(USER_AGENT).toBe("Mozilla/5.0 (compatible; LooksClearBot/1.0; +https://github.com/Steamer1275/looksclear-engine/blob/main/SECURITY.md)");
+    expect(MOBILE_USER_AGENT).toContain("LooksClearBot/1.0; +https://github.com/Steamer1275/looksclear-engine/blob/main/SECURITY.md");
+  });
+
+  it("lets an operator point the user agent at its own policy", async () => {
+    vi.stubEnv("LOOKSCLEAR_BOT_INFO_URL", "https://scanner.example/policy");
+    vi.resetModules();
+    const { USER_AGENT } = await import("../src/engine/net");
+    expect(USER_AGENT).toContain("+https://scanner.example/policy)");
+  });
+
+  it.each(["javascript:alert(1)", "https://bad.example/a b", "not a url"])("ignores an unsafe policy URL %s", async (value) => {
+    vi.stubEnv("LOOKSCLEAR_BOT_INFO_URL", value);
+    vi.resetModules();
+    const { USER_AGENT } = await import("../src/engine/net");
+    expect(USER_AGENT).toContain("+https://github.com/Steamer1275/looksclear-engine/blob/main/SECURITY.md)");
   });
 });

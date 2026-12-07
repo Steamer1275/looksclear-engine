@@ -5354,10 +5354,10 @@
     "detector": "ip.duplicate_content",
     "lawRefCount": 2,
     "fetchOnlyStatus": "needs-review only",
-    "coverageStatus": "untestable offline (Requires verified ownership and a verified-mode scan; passive fixtures cannot establish ownership.)",
+    "coverageStatus": "untestable offline (Defined for reference only: this package has no built-in ip.duplicate_content detector, so the rule never runs.)",
     "positiveTest": null,
     "negativeTest": null,
-    "untestableOffline": "Requires verified ownership and a verified-mode scan; passive fixtures cannot establish ownership.",
+    "untestableOffline": "Defined for reference only: this package has no built-in ip.duplicate_content detector, so the rule never runs.",
     "laws": [
       {
         "name": "Copyright, Designs and Patents Act 1988",

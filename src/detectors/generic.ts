@@ -91,4 +91,4 @@ export const headerMissing: Detector = (ctx, rule) => {
 };
 
 /** questionnaire.prompt — fires when rule.appliesWhen matches; used for things we can't see from outside. */
-export const questionnairePrompt: Detector = (ctx, rule) => [finding(rule, [{ detail: "Based on your questionnaire answers." }], { confidence: 0.6 })];
+export const questionnairePrompt: Detector = (_ctx, rule) => [finding(rule, [{ detail: "Based on your questionnaire answers." }], { confidence: 0.6 })];

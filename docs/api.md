@@ -55,7 +55,7 @@ Use this for ordinary scans. `timeoutMs` bounds the whole scan, while `ruleTimeo
 
 `rules` and `detectors` extend the built-in registries; they cannot replace a built-in ID or detector. `ruleTimeoutMs` is per custom rule evaluation, not a budget for each internal step. Asynchronous work can be rejected after the limit; synchronous JavaScript that blocks the event loop cannot be interrupted.
 
-`aiModel` takes precedence over the `LOOKSCLEAR_AI_MODEL` environment variable, followed by the default model `claude-opus-5-5`. `ScanWebsiteOptions` is intentionally smaller than `ScanOptions`: it always runs in passive mode and creates its own overall abort signal. The lower-level `runScan` option fields are `url: string`, `questionnaire: Questionnaire`, `jurisdictions: JurisdictionFilter[]`, `mode: "passive" | "verified"`, `allowedPacks: RulePack[]`, `useBrowser: boolean`, `useAI: boolean`, and optional `aiModel`, `allowPrivateTargets`, `signal`, `extraRules`, `extraDetectors`, `ruleTimeoutMs`, `onRequest`, and `onProgress`.
+`aiModel` takes precedence over the `LOOKSCLEAR_AI_MODEL` environment variable, followed by the default model `claude-opus-5-5`. `ScanWebsiteOptions` is intentionally smaller than `ScanOptions`: it always runs in passive mode and creates its own overall abort signal. The lower-level `runScan` option fields are `url: string`, `questionnaire: Questionnaire`, `jurisdictions: JurisdictionFilter[]`, `mode: "passive" | "verified"`, `allowedPacks: RulePack[]`, `useBrowser: boolean`, `useAI: boolean`, and optional `ownershipVerified`, `aiModel`, `allowPrivateTargets`, `signal`, `extraRules`, `extraDetectors`, `ruleTimeoutMs`, `onRequest`, and `onProgress`.
 
 ```ts
 interface ScanWebsiteOptions {
@@ -78,6 +78,7 @@ interface ScanOptions {
   questionnaire: Questionnaire;
   jurisdictions: JurisdictionFilter[];
   mode: "passive" | "verified";
+  ownershipVerified?: boolean; // required (true) when mode is "verified"
   allowedPacks: RulePack[];
   useBrowser: boolean;
   useAI: boolean;
@@ -167,7 +168,33 @@ defineDetector(detector: Detector): Detector
 finding(rule: Rule, evidence: Evidence[], options?: Partial<Omit<Finding, "ruleId" | "evidence">>): Finding
 ```
 
-`runScan` is the lower-level orchestrator and expects a complete `ScanOptions`; it does not create an overall timeout unless the caller passes `signal`. `ScanOptions` requires `url`, `questionnaire`, `jurisdictions`, `mode`, `allowedPacks`, `useBrowser`, and `useAI`; it also accepts `aiModel`, `allowPrivateTargets`, `signal`, `extraRules`, `extraDetectors`, `ruleTimeoutMs`, `onRequest`, and `onProgress`. The hosted service calls this lower-level function directly. `defineRule` and `defineDetector` preserve TypeScript inference and return their input unchanged. `finding` creates a detector result from a rule and short evidence.
+`runScan` is the lower-level orchestrator and expects a complete `ScanOptions`; it does not create an overall timeout unless the caller passes `signal`. `ScanOptions` requires `url`, `questionnaire`, `jurisdictions`, `mode`, `allowedPacks`, `useBrowser`, and `useAI`; it also accepts `ownershipVerified`, `aiModel`, `allowPrivateTargets`, `signal`, `extraRules`, `extraDetectors`, `ruleTimeoutMs`, `onRequest`, and `onProgress`. `defineRule` and `defineDetector` preserve TypeScript inference and return their input unchanged. `finding` creates a detector result from a rule and short evidence.
+
+### Verified mode
+
+`mode: "passive"` behaves like `scanWebsite`. `mode: "verified"` is for services that have already proved the requester controls the target. It raises the request budget from 70 to 120 and the page limit from 14 to 30, runs the three `verified`-method rules (SEC-029, SEC-040, IP-005), and adds these active, read-only probes:
+
+- a request carrying a harmless `.invalid` redirect-test URL, to confirm open redirects;
+- GET requests for `/.git/HEAD`, `/.git/config`, `/.env`, `/.env.local`, `/.env.production`, `/.svn/entries` and `/.DS_Store` (contents are matched in memory, never stored);
+- a certificate-transparency lookup of the registrable domain at `crt.sh`;
+- when the site ships a Supabase project URL and public key, reads of the project's API description, up to 25 tables (one row each) and the storage bucket list; when it ships a Firebase database URL or project ID, one shallow read of that database. Findings name readable tables, buckets or database hosts, never row contents.
+
+`runScan` throws a `TypeError` for verified mode unless `ownershipVerified` is exactly `true`, and for any `mode` other than `"passive"` or `"verified"`. Both checks happen before any network request. The engine does not verify ownership itself: `ownershipVerified: true` records that your application did, for example with a DNS TXT record or an HTML meta tag. SSRF protection and `allowPrivateTargets` behave the same in both modes.
+
+```ts
+import { runScan } from "@looksclear/engine";
+const result = await runScan({
+  url: "https://staging.example.com",
+  mode: "verified",
+  ownershipVerified: true, // set only after your own ownership check succeeded
+  questionnaire: {},
+  jurisdictions: ["UK", "EU", "US"],
+  allowedPacks: ["core"],
+  useBrowser: false,
+  useAI: false,
+  signal: AbortSignal.timeout(180_000),
+});
+```
 
 ```ts
 import { defineDetector, defineRule, finding } from "@looksclear/engine";
@@ -229,7 +256,7 @@ console.log(ENGINE_VERSION, ALL_PACKS, RULES_BY_ID["SEC-004"]?.title);
 | `BlockedTargetError(message: string)` | `HttpClient` rejects a request or redirect that resolves to a local/private address |
 | `ScanTimeoutError(message = "The scan exceeded its time limit.")` | The overall `scanWebsite` deadline expires, a supplied `runScan` signal aborts, or an HTTP client observes the aborted scan signal |
 | `RangeError` | `scanWebsite` receives a negative/non-finite `timeoutMs` or non-positive/non-finite `ruleTimeoutMs` |
-| `TypeError` | A custom rule ID or detector name collides with a built-in or another plugin, or a custom rule references a missing detector |
+| `TypeError` | A custom rule ID or detector name collides with a built-in or another plugin, a custom rule references a missing detector, or `runScan` receives an unknown `mode` or verified mode without `ownershipVerified: true` |
 
 ```ts
 import { ScanBlockedError, ScanTimeoutError, scanWebsite } from "@looksclear/engine";
@@ -259,11 +286,21 @@ looksclear <url> [--json] [--jurisdictions UK,EU,US] [--packs core,ecommerce,...
 | `2` | Invalid CLI arguments or usage |
 | `3` | Scan was blocked or failed, including timeout; the error message is printed to stderr |
 
-`--timeout` is in seconds; `0` disables the overall cap. `--version` prints the npm package version (`0.1.0` for this release), not the independent `ENGINE_VERSION` scan-behavior identifier. AI analysis requires the optional `@anthropic-ai/sdk` peer, `ANTHROPIC_API_KEY`, and opt-in; `LOOKSCLEAR_AI_MODEL` can override the default model name.
+`--timeout` is in seconds; `0` disables the overall cap. `--version` prints the npm package version (`0.1.0` for this release), not the independent `ENGINE_VERSION` scan-behavior identifier. AI analysis requires the optional `@anthropic-ai/sdk` peer, `ANTHROPIC_API_KEY`, and opt-in; `LOOKSCLEAR_AI_MODEL` can override the default model name. The CLI only runs passive scans; verified mode is available through `runScan` alone.
 
 ```sh
 npx looksclear http://127.0.0.1:4173 --allow-private --json --timeout 45
 ```
+
+## Environment variables
+
+| Variable | Effect |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | Enables AI policy reading when `ai: true` (or `useAI: true`) and `@anthropic-ai/sdk` is installed |
+| `LOOKSCLEAR_AI_MODEL` | Default model for AI policy reading when `aiModel` is not passed |
+| `LOOKSCLEAR_BOT_INFO_URL` | Absolute http(s) URL placed in the `LooksClearBot` user agent so site owners can find the operator's scanning policy. Defaults to this project's `SECURITY.md`; invalid values are ignored |
+| `SCANNER_DISABLE_BROWSER` | `true` disables browser mode even when it is requested |
+| `NODE_ENV` | Outside `production`, failing built-in detectors are logged with `console.warn` |
 
 ## Exported types
 

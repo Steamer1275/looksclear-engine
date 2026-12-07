@@ -1,8 +1,8 @@
 import type { Detector } from "./detectors/generic";
 
 /**
- * Shared scanner types. The rule library (packages/engine/src/rules) is pure data typed by
- * `Rule`; detectors (packages/engine/src/detectors) are code that rules reference by name.
+ * Shared scanner types. The rule library (src/rules) is pure data typed by
+ * `Rule`; detectors (src/detectors) are code that rules reference by name.
  * New laws can be added by writing a new rule that reuses an existing detector,
  * including the generic `text.pattern`, `header.missing` and `vendor.present` detectors.
  */
@@ -160,8 +160,17 @@ export interface ScanOptions {
   url: string;
   questionnaire: Questionnaire;
   jurisdictions: JurisdictionFilter[];
-  /** passive by default; `verified` only after ownership is proved. */
+  /**
+   * `passive` makes ordinary page requests only. `verified` adds active, read-only probes of the target and of
+   * backends its code exposes (see SECURITY.md), so it also requires `ownershipVerified: true`.
+   */
   mode: "passive" | "verified";
+  /**
+   * Required for `mode: "verified"`. Set it only after your own application has proved that the person
+   * requesting the scan controls the target (for example with a DNS TXT record or meta tag). The engine does
+   * not check ownership itself; this flag records that the caller did.
+   */
+  ownershipVerified?: boolean;
   /** Packs the caller's plan allows. Core is always included. */
   allowedPacks: RulePack[];
   /** Use a headless browser if one is available. */
