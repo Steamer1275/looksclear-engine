@@ -76,7 +76,7 @@
     "@types/node": "^22.20.5",
     "esbuild": "^0.28.2",
     "playwright": "^1.65.1",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.1"
   },
   "scripts": {
