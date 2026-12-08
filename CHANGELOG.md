@@ -26,6 +26,7 @@ First public release of the LooksClear scanning engine as a standalone MIT-licen
 
 ### Documentation
 - README states that `0.1.0` is not yet on npm, documents installing from a locally packed tarball, and lists the maintainer, security-reporting routes and roadmap.
+- `SECURITY.md` links directly to GitHub private vulnerability reporting, which is enabled on the repository.
 
 ### Fixed (during release preparation)
 - Only `192.0.0.0/24` and `192.0.2.0/24` are treated as special-purpose. Previously all of `192.0.0.0/16` was refused, which blocked ordinary public sites in that range.
