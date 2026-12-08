@@ -133,6 +133,13 @@ function exceedsMarkupDepth(html: string, limit: number): boolean {
   return false;
 }
 
+/**
+ * A parser depth limit, not an HTML sanitiser. Pages nested more than 1,000 levels deep would make
+ * cheerio recurse too far, so tags past depth 256 are dropped before parsing. Dropping a tag can
+ * join the text around it, so the result is not "safe" HTML, and nothing relies on it being so: it
+ * is only parsed by cheerio for analysis, never rendered or executed. Anything taken from it, such
+ * as form markup in evidence, is as untrusted as the original page, and consumers must escape it.
+ */
 function boundedMarkupNesting(html: string): string {
   if (!exceedsMarkupDepth(html, 1_000)) return html;
   const maxDepth = 256;
