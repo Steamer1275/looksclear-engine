@@ -1,24 +1,57 @@
 name: False-positive report
 description: Explain why a finding appears incorrect.
 body:
-  - type: input
-    id: url
+  - type: markdown
     attributes:
-      label: URL (remove private query parameters)
-    validations:
-      required: true
+      value: |
+        Thanks for checking a finding. A minimal HTML snippet or set of response headers that reproduces it is the most useful thing you can send, and means you don't have to share your site's address. Please remove secrets, personal data and private query parameters.
   - type: input
     id: rule
     attributes:
       label: Rule ID
+      placeholder: PRV-005
     validations:
       required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version and engine version
+      description: The npm version (`npx @looksclear/engine --version`) and `summary.engineVersion` from `--json` output.
+      placeholder: 0.1.0 / 2026.12.04-r5
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Scan mode
+      options:
+        - Fetch-only (default)
+        - Browser (--browser / browser: true)
+        - AI policy reading (--ai / ai: true)
+        - Browser and AI
+    validations:
+      required: true
+  - type: input
+    id: confidence
+    attributes:
+      label: Confidence label shown
+      placeholder: proven, likely or needs_review
   - type: textarea
     id: evidence
     attributes:
       label: Evidence shown by the scanner
     validations:
       required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal HTML or response headers that reproduce it
+      description: Preferred over a URL.
+      render: html
+  - type: input
+    id: url
+    attributes:
+      label: URL (optional; remove private query parameters)
   - type: textarea
     id: why_wrong
     attributes:

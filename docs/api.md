@@ -95,7 +95,7 @@ interface ScanOptions {
 
 ```ts
 import { scanWebsite } from "@looksclear/engine";
-const result = await scanWebsite("http://127.0.0.1:4173", {
+const result = await scanWebsite("http://127.0.0.1:4319", {
   allowPrivateTargets: true,
   jurisdictions: ["UK"],
   timeoutMs: 30_000,
@@ -147,7 +147,7 @@ interface Issue {
 `summary` contains `pagesScanned`, `vendors`, severity `counts`, `rulesChecked`, `browserUsed`, `aiUsed`, `packsRun`, `packsAvailable`, `durationMs`, `notes`, and `technologies`. Depending on the scan, it may also contain `observed`, `changes`, `unconfirmed`, `interstitial`, and `engineVersion`.
 
 ```ts
-const result = await scanWebsite("http://127.0.0.1:4173", { allowPrivateTargets: true });
+const result = await scanWebsite("http://127.0.0.1:4319", { allowPrivateTargets: true });
 for (const issue of result.issues) {
   console.log(issue.ruleId, issue.confidenceLabel, issue.evidence);
 }
@@ -199,7 +199,7 @@ const result = await runScan({
 ```
 
 ```ts
-import { defineDetector, defineRule, finding } from "@looksclear/engine";
+import { defineDetector, defineRule, finding, type Rule } from "@looksclear/engine";
 const rule = defineRule({ /* complete Rule */ } as Rule);
 const detector = defineDetector((context, activeRule) =>
   context.pages.length ? [] : [finding(activeRule, [{ detail: "No pages were parsed." }])],
@@ -263,7 +263,7 @@ console.log(ENGINE_VERSION, ALL_PACKS, RULES_BY_ID["SEC-004"]?.title);
 ```ts
 import { ScanBlockedError, ScanTimeoutError, scanWebsite } from "@looksclear/engine";
 try {
-  await scanWebsite("http://127.0.0.1:4173", { allowPrivateTargets: true, timeoutMs: 5_000 });
+  await scanWebsite("http://127.0.0.1:4319", { allowPrivateTargets: true, timeoutMs: 5_000 });
 } catch (error) {
   if (error instanceof ScanTimeoutError) console.error("Scan timed out");
   else if (error instanceof ScanBlockedError) console.error(error.reason);
@@ -291,7 +291,7 @@ looksclear <url> [--json] [--jurisdictions UK,EU,US] [--packs core,ecommerce,...
 `--timeout` is in seconds; `0` disables the overall cap. `--version` prints the npm package version (`0.1.0` for this release), not the independent `ENGINE_VERSION` scan-behavior identifier. AI analysis requires the optional `@anthropic-ai/sdk` peer, `ANTHROPIC_API_KEY`, and opt-in; `LOOKSCLEAR_AI_MODEL` can override the default model name. The CLI only runs passive scans; verified mode is available through `runScan` alone.
 
 ```sh
-npx looksclear http://127.0.0.1:4173 --allow-private --json --timeout 45
+npx @looksclear/engine http://127.0.0.1:4319 --allow-private --json --timeout 45
 ```
 
 ## Environment variables
