@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -24,26 +25,40 @@ jobs:
         run: |
           package_version=$(node -p "require('./package.json').version")
           test "$GITHUB_REF_NAME" = "v$package_version"
+      - name: Verify the tagged commit is on main
+        run: git merge-base --is-ancestor HEAD origin/main
       - run: npm ci
       - run: node node_modules/playwright/cli.js install --with-deps chromium
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
       - run: npm run build
-      - run: npm pack --dry-run
       - run: npm run test:package
+      - name: Pack the tarball to publish
+        run: |
+          mkdir release
+          npm pack --ignore-scripts --pack-destination release
+          sha256sum release/*.tgz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: release/*.tgz
+          if-no-files-found: error
+          retention-days: 7
   publish:
     needs: verify
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     environment: npm
     permissions:
-      contents: read
       id-token: write
+    # Publishes the tarball that `verify` built and tested. No checkout and no dependency install, so no
+    # project or dependency code runs in the only job that can request an npm publishing credential.
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          persist-credentials: false
+          name: npm-package
+          path: release
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -53,17 +68,21 @@ jobs:
         run: |
           npm_version="$(npm --version)"
           NPM_VERSION="$npm_version" node -e 'const [major, minor, patch] = process.env.NPM_VERSION.split(".").map(Number); if (major < 11 || (major === 11 && (minor < 5 || (minor === 5 && patch < 1)))) process.exit(1)'
-      - run: npm ci
-      - run: node node_modules/playwright/cli.js install --with-deps chromium
       # Configure this trusted publisher on npmjs.com after the first manual publish.
       - name: Publish unless this version is already on npm
         run: |
-          name="$(node -p "require('./package.json').name")"
-          version="$(node -p "require('./package.json').version")"
+          # The ./ prefix matters: npm reads "release/name.tgz" as GitHub shorthand, not as a file.
+          tarball="./release/looksclear-engine-${GITHUB_REF_NAME#v}.tgz"
+          test "$(ls release)" = "$(basename "$tarball")"
+          manifest="$(tar -xOzf "$tarball" package/package.json)"
+          name="$(MANIFEST="$manifest" node -p 'JSON.parse(process.env.MANIFEST).name')"
+          version="$(MANIFEST="$manifest" node -p 'JSON.parse(process.env.MANIFEST).version')"
+          test "$GITHUB_REF_NAME" = "v$version"
+          sha256sum "$tarball"
           if npm view "$name@$version" version >/dev/null 2>&1; then
             echo "$name@$version is already published; skipping npm publish."
           else
-            npm publish --access public
+            npm publish "$tarball" --access public --provenance --ignore-scripts
           fi
   github-release:
     needs: publish

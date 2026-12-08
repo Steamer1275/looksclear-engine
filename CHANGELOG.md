@@ -2,7 +2,7 @@
 
 All notable changes are documented here using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This project follows semantic versioning; while the version is `0.x`, a minor release may contain breaking changes.
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-08
 
 First public release of the LooksClear scanning engine as a standalone MIT-licensed package.
 
@@ -25,7 +25,7 @@ First public release of the LooksClear scanning engine as a standalone MIT-licen
 - `runScan` rejects verified mode without `ownershipVerified: true`, and rejects unknown modes, before making any request.
 
 ### Documentation
-- README states that `0.1.0` is not yet on npm, documents installing from a locally packed tarball, and lists the maintainer, security-reporting routes and roadmap.
+- README documents installing from npm or from a locally packed tarball, and lists the maintainer, security-reporting routes and roadmap.
 - `SECURITY.md` links directly to GitHub private vulnerability reporting, which is enabled on the repository.
 
 ### Fixed (during release preparation)
