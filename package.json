@@ -39,9 +39,10 @@
     "access": "public"
   },
   "bin": {
-    "looksclear": "./dist/cli.js"
+    "looksclear": "bin/looksclear.js"
   },
   "files": [
+    "bin",
     "dist",
     "README.md",
     "LICENSE",
