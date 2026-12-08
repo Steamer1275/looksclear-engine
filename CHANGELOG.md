@@ -19,7 +19,7 @@ First public release of the LooksClear scanning engine as a standalone MIT-licen
 - Development scripts: `npm run lint` (strict compiler checks), `npm run test:package` (installs the packed tarball in a scratch project and exercises the API, types and CLI) and `npm run docs:rules`. CI runs all three, and checks that the generated rule docs are current.
 
 ### Security
-- SSRF protection for all fetches: private, loopback, link-local, metadata, IPv4-mapped/compatible IPv6, NAT64 (including local-use `64:ff9b:1::/48`), 6to4, Teredo and non-canonical IPv4 forms are blocked; every redirect is revalidated; DNS answers are checked at connect time.
+- SSRF protection on every request to the target: private, loopback, link-local, metadata, IPv4-mapped/compatible IPv6, NAT64 (including local-use `64:ff9b:1::/48`), 6to4, Teredo and non-canonical IPv4 forms are blocked; every redirect is revalidated; DNS answers are checked at connect time.
 - Browser mode routes Chromium's HTTP, HTTPS and WebSocket traffic through a guarded proxy so redirects, subresources and DNS rebinding cannot reach private networks.
 - Overall scan timeout (default 120 s), per-request timeout (12 s), body-size, redirect and request-count limits. A timed-out scan fails rather than returning a partial score.
 - `runScan` rejects verified mode without `ownershipVerified: true`, and rejects unknown modes, before making any request.
