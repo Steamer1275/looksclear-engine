@@ -36,5 +36,9 @@ jobs:
         uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Only the maintainer's comments and Claude's own replies reach Claude, so text an
+          # outsider posts in a thread can't steer a run that has write access. Issue and pull
+          # request bodies are still passed in full: review outside content before tagging @claude.
+          include_comments_by_actor: "Steamer1275,claude[bot]"
           claude_args: |
             --max-turns 15
