@@ -1,8 +1,9 @@
 // Pack the package, install the tarball into an empty project and check what a consumer gets:
 // the published file list, ESM imports, TypeScript types, a real scan of a local page and the CLI.
 // Usage: npm run test:package   (needs the npm registry or a warm npm cache for the runtime dependencies)
-import { execFileSync, spawn } from "node:child_process";
-import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
@@ -10,10 +11,19 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Under `npm run`, npm_execpath points at npm's own CLI script, which avoids shell quoting on Windows.
+const npmCommand = (args) =>
+  process.env.npm_execpath?.endsWith(".js")
+    ? [process.execPath, [process.env.npm_execpath, ...args], {}]
+    : [process.platform === "win32" ? "npm.cmd" : "npm", args, { shell: process.platform === "win32" }];
 const npm = (args, cwd) => {
-  const options = { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] };
-  if (process.env.npm_execpath?.endsWith(".js")) return execFileSync(process.execPath, [process.env.npm_execpath, ...args], options);
-  return execFileSync(process.platform === "win32" ? "npm.cmd" : "npm", args, { ...options, shell: process.platform === "win32" });
+  const [command, commandArgs, extra] = npmCommand(args);
+  return execFileSync(command, commandArgs, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], ...extra });
+};
+// Like `npm`, but never throws, and returns stdout and stderr together so warnings can be checked.
+const npmCapture = (args, cwd) => {
+  const [command, commandArgs, extra] = npmCommand(args);
+  const result = spawnSync(command, commandArgs, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], ...extra });
+  return { status: result.status, output: `${result.stdout ?? ""}${result.stderr ?? ""}` };
 };
 // Async so the local test server in this process can answer while a child process scans it.
 const run = (args, cwd) =>
@@ -43,12 +53,29 @@ const server = createServer((request, response) => {
 });
 
 try {
+  // 0. npm reads and checks package.json, including every `bin` path, before it runs `prepublishOnly` and the
+  //    `prepack` build, so a bin target must exist in a clean checkout. Copy the repository's files without the
+  //    ignored dist/ and node_modules/, dry-run a publish there against an unreachable registry (so this can never
+  //    publish), and fail on any bin warning or auto-correction.
+  const clean = path.join(work, "clean-checkout");
+  const repoFiles = execFileSync("git", ["ls-files", "-z", "--cached", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" })
+    .split("\0")
+    .filter((file) => file && existsSync(path.join(root, file)));
+  for (const file of repoFiles) {
+    await mkdir(path.dirname(path.join(clean, file)), { recursive: true });
+    await copyFile(path.join(root, file), path.join(clean, file));
+  }
+  const dryRun = npmCapture(["publish", "--dry-run", "--ignore-scripts", "--registry", "http://127.0.0.1:9/"], clean);
+  const binWarnings = dryRun.output.split("\n").filter((line) => /No bin file found|auto-corrected|errors corrected|"bin\[/.test(line));
+  if (binWarnings.length) console.error(binWarnings.join("\n"));
+  check(!existsSync(path.join(clean, "dist")) && dryRun.status === 0 && binWarnings.length === 0, "publish dry run from a clean checkout (no dist/) gives no bin warnings or corrections");
+
   // 1. Build, then pack without lifecycle scripts so build output cannot mix with the JSON report.
   npm(["run", "build", "--silent"], root);
   const packed = JSON.parse(npm(["pack", "--json", "--ignore-scripts", "--pack-destination", work], root))[0];
   const files = packed.files.map((file) => file.path).sort();
   console.log(`packed ${packed.filename}: ${files.length} files, ${packed.size} bytes packed, ${packed.unpackedSize} bytes unpacked`);
-  check(files.includes("dist/index.js") && files.includes("dist/index.d.ts") && files.includes("dist/cli.js"), "tarball contains the runtime entry, types and CLI");
+  check(["dist/index.js", "dist/index.d.ts", "dist/cli.js", "bin/looksclear.js"].every((file) => files.includes(file)), "tarball contains the runtime entry, types, CLI and its launcher");
   check(["LICENSE", "README.md", "CHANGELOG.md", "SECURITY.md", "THIRD_PARTY_NOTICES.md", "package.json"].every((file) => files.includes(file)), "tarball contains licence and documentation files");
   check(!files.some((file) => /^(src|test|examples|scripts|docs|\.github)\/|\.env|\.tgz$|tsconfig/.test(file)), "tarball excludes source, tests, scripts, CI files and env files");
 
@@ -57,7 +84,11 @@ try {
   await mkdir(consumer);
   await writeFile(path.join(consumer, "package.json"), JSON.stringify({ name: "consumer", private: true, type: "module" }));
   npm(["install", "--no-audit", "--no-fund", "--ignore-scripts", path.join(work, packed.filename)], consumer);
-  check((await readdir(path.join(consumer, "node_modules", "@looksclear", "engine", "dist"))).includes("index.js"), "tarball installs");
+  const installed = path.join(consumer, "node_modules", "@looksclear", "engine");
+  check((await readdir(path.join(installed, "dist"))).includes("index.js"), "tarball installs");
+  const installedBin = JSON.parse(await readFile(path.join(installed, "package.json"), "utf8")).bin?.looksclear;
+  check(typeof installedBin === "string" && existsSync(path.join(installed, installedBin)), "installed package.json keeps the looksclear bin entry, and its file exists");
+  check(existsSync(path.join(consumer, "node_modules", ".bin", process.platform === "win32" ? "looksclear.cmd" : "looksclear")), "npm install creates the looksclear executable in node_modules/.bin");
 
   // 3. Import the public API and run a scan against a local page.
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
@@ -107,8 +138,10 @@ export { run, mode, owned, defineRule };
   if (tsc.status !== 0) console.error(tsc.stdout, tsc.stderr);
   check(tsc.status === 0, "types compile for a NodeNext TypeScript consumer");
 
-  // 5. CLI from the installed package.
-  const cli = path.join(consumer, "node_modules", "@looksclear", "engine", "dist", "cli.js");
+  // 5. CLI from the installed package: first through the npm-created executable, then through the bin file.
+  const viaBin = npmCapture(["exec", "--no", "--", "looksclear", "--help"], consumer);
+  check(viaBin.status === 0 && viaBin.output.includes("Usage: looksclear <url>"), "the installed looksclear command runs (npm exec looksclear --help)");
+  const cli = path.join(installed, installedBin ?? "bin/looksclear.js");
   const runCli = (...args) => run([cli, ...args], consumer);
   const version = await runCli("--version");
   check(version.status === 0 && version.stdout.trim() === packed.version, `looksclear --version prints ${packed.version}`);

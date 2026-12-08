@@ -35,6 +35,7 @@ First public release of the LooksClear scanning engine as a standalone MIT-licen
 - A TLS certificate with a malformed expiry date no longer crashes the Node process during the certificate check. The expiry is reported as unknown and the certificate problem is still reported.
 - The build works with TypeScript 7, which no longer exports `typescript/bin/tsc`.
 - The CLI no longer bundles a second copy of the engine or the whole `package.json`; the packed tarball shrank from about 332 kB to about 182 kB.
+- The `looksclear` command now starts from a committed launcher, `bin/looksclear.js`, which loads the built `dist/cli.js`. npm checks `bin` paths before it runs the build, so publishing from a clean checkout used to warn "No bin file found at dist/cli.js". The old `./dist/cli.js` path also made npm report the entry as "invalid and removed" when it only stripped the `./`. `npm run test:package` now dry-runs a publish from a clean copy and fails on any bin warning, and checks that installing the tarball creates a working `looksclear` command.
 - The user agent no longer reads the hosted website's `NEXT_PUBLIC_SITE_URL` variable or points at the hosted service's policy page by default.
 - Documentation no longer states that the hosted LooksClear service uses this package. It was extracted from that service's scanner; the service still runs its own copy.
 
