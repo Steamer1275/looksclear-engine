@@ -28,10 +28,17 @@ jobs:
       - run: npm ci
       - run: node node_modules/playwright/cli.js install --with-deps chromium
       - run: npm run typecheck
+      - run: npm run lint
       - run: npm test
       - run: npm run build
       - run: npm run examples:typecheck
+      - name: Rule docs match the rule library
+        run: |
+          npm run docs:rules
+          git diff --exit-code -- docs/rules.md docs/rule-coverage.json
       - run: npm pack --dry-run
+      - name: Install and exercise the packed tarball
+        run: npm run test:package
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15

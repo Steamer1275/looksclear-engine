@@ -12,10 +12,26 @@ import { Agent, fetch as undiciFetch, type Dispatcher } from "undici";
  * - Enforces per-host spacing, timeouts and response size caps.
  */
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://looksclear.com";
-export const USER_AGENT = `Mozilla/5.0 (compatible; LooksClearBot/1.0; +${SITE_URL}/scanning-policy)`;
+/**
+ * Where a site owner who sees the bot in their logs can read what it does. Services that run the engine should
+ * point this at their own scanning policy with `LOOKSCLEAR_BOT_INFO_URL`, so owners contact the right operator.
+ */
+export const BOT_INFO_URL = botInfoUrl(process.env.LOOKSCLEAR_BOT_INFO_URL);
+export const USER_AGENT = `Mozilla/5.0 (compatible; LooksClearBot/1.0; +${BOT_INFO_URL})`;
 /** Same bot identity with phone tokens, for sites that serve a different page to mobiles. */
-export const MOBILE_USER_AGENT = `Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari/604.1 (compatible; LooksClearBot/1.0; +${SITE_URL}/scanning-policy)`;
+export const MOBILE_USER_AGENT = `Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari/604.1 (compatible; LooksClearBot/1.0; +${BOT_INFO_URL})`;
+
+function botInfoUrl(configured: string | undefined): string {
+  const fallback = "https://github.com/Steamer1275/looksclear-engine/blob/main/SECURITY.md";
+  if (!configured) return fallback;
+  try {
+    const url = new URL(configured);
+    // Only an absolute http(s) URL with no whitespace can go safely inside a request header.
+    return (url.protocol === "https:" || url.protocol === "http:") && !/\s/.test(configured) ? url.href : fallback;
+  } catch {
+    return fallback;
+  }
+}
 export const ROBOTS_TOKEN = "looksclearbot";
 
 const DEFAULT_TIMEOUT_MS = 12_000;
@@ -46,7 +62,7 @@ export class InvalidUrlError extends Error {
 export function isPrivateAddress(ip: string): boolean {
   const address = ip.replace(/^\[|\]$/g, "");
   if (net.isIPv4(address)) {
-    const [a, b] = address.split(".").map(Number);
+    const [a, b, c, d] = address.split(".").map(Number);
     return (
       a === 0 ||
       a === 10 ||
@@ -55,11 +71,12 @@ export function isPrivateAddress(ip: string): boolean {
       (a === 169 && b === 254) || // link-local / cloud metadata
       (a === 172 && b >= 16 && b <= 31) ||
       (a === 192 && b === 168) ||
-      (a === 192 && b === 0) ||
-      (a === 198 && (b === 18 || b === 19)) ||
-      (a === 198 && b === 51 && Number(address.split(".")[2]) === 100) ||
-      (a === 203 && b === 0 && Number(address.split(".")[2]) === 113) ||
-      a >= 224
+      (a === 192 && b === 0 && (c === 0 || c === 2)) || // IETF protocol assignments (192.0.0.0/24), TEST-NET-1 (192.0.2.0/24)
+      (a === 198 && (b === 18 || b === 19)) || // benchmarking
+      (a === 198 && b === 51 && c === 100) || // TEST-NET-2
+      (a === 203 && b === 0 && c === 113) || // TEST-NET-3
+      (a === 168 && b === 63 && c === 129 && d === 16) || // Azure platform endpoint (WireServer)
+      a >= 224 // multicast, reserved and broadcast
     );
   }
   if (!net.isIPv6(address)) {
@@ -98,6 +115,7 @@ export function isPrivateAddress(ip: string): boolean {
   if (allZeroPrefix) return v4IsPrivate(parts[6], parts[7]); // IPv4-compatible ::/96
   if (parts.slice(0, 5).every((part) => part === 0) && parts[5] === 0xffff) return v4IsPrivate(parts[6], parts[7]); // IPv4-mapped
   if (parts[0] === 0x0064 && parts[1] === 0xff9b && parts.slice(2, 6).every((part) => part === 0)) return v4IsPrivate(parts[6], parts[7]); // NAT64
+  if (parts[0] === 0x0064 && parts[1] === 0xff9b && parts[2] === 0x0001) return true; // Local-use NAT64 (64:ff9b:1::/48)
   if (first === 0x2002) return v4IsPrivate(parts[1], parts[2]); // 6to4
   if (first === 0x2001 && parts[1] === 0) return true; // Teredo
   if (first === 0x2001 && parts[1] === 0x0db8) return true; // Documentation
@@ -117,6 +135,12 @@ type LookupCb = (err: NodeJS.ErrnoException | null, address: string | dns.Lookup
 export function guardedLookup(allowPrivate: boolean, resolve: (hostname: string) => Promise<dns.LookupAddress[]> = (hostname) => dns.promises.lookup(hostname, { all: true })) {
   return (hostname: string, options: dns.LookupOptions, cb: LookupCb) => {
     resolve(hostname).then((list) => {
+      if (list.length === 0) {
+        const err = new Error(`No addresses found for ${hostname}`) as NodeJS.ErrnoException;
+        err.code = "ENOTFOUND";
+        cb(err, "");
+        return;
+      }
       if (!allowPrivate) {
         const bad = list.find((a) => isPrivateAddress(a.address));
         if (bad) {

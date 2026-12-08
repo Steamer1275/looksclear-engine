@@ -2,6 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { DETECTORS } from "../src/detectors";
 import { RULES } from "../src/rules";
 import { EXPECTED_RULE_IDS, RULE_COVERAGE_MANIFEST, UNTESTABLE_OFFLINE } from "./rule-coverage.manifest";
 
@@ -25,6 +26,13 @@ describe("rule coverage manifest", () => {
     expect(Object.keys(UNTESTABLE_OFFLINE).sort()).toEqual(
       Object.entries(RULE_COVERAGE_MANIFEST).filter(([, entry]) => entry.untestableOffline).map(([id]) => id).sort(),
     );
+  });
+
+  it("marks every rule without a built-in detector as untestable offline", () => {
+    const withoutDetector = RULES.filter((rule) => !DETECTORS[rule.detection.detector]).map((rule) => rule.id);
+    // 17 repository-integration rules plus IP-005. Update README/CHANGELOG counts if this changes.
+    expect(withoutDetector).toHaveLength(18);
+    for (const id of withoutDetector) expect(UNTESTABLE_OFFLINE[id as keyof typeof UNTESTABLE_OFFLINE], id).toBeTruthy();
   });
 
   it("names only positive and negative tests that exist in the package test suite", async () => {

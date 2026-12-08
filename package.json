@@ -84,7 +84,10 @@
     "prepublishOnly": "npm run typecheck && npm test",
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "tsc --noEmit -p tsconfig.lint.json",
     "test": "vitest run",
+    "test:package": "node scripts/test-package.mjs",
+    "docs:rules": "node scripts/docs-rules.mjs",
     "examples:test": "vitest run test/examples.test.ts",
     "examples:typecheck": "tsc --noEmit -p tsconfig.examples.json"
   }

@@ -6,10 +6,14 @@ No dates are promised.
 - [x] Standalone package structure and API
 - [x] Passive CLI and plugin interface
 - [x] Initial SSRF protections and local tests
+- [x] Packed-tarball install test and strict lint in CI
 - [ ] Public npm release and provenance
 
 ## 2. Engineering
 - [ ] Expand rule-level positive/negative coverage
+- [ ] Built-in detector for IP-005, or remove the definition
+- [ ] Script to refresh the bundled Chromium HSTS preload data
+- [ ] Tests that exercise the optional axe-core integration
 - [ ] Pin browser-mode DNS resolution
 - [ ] Add SARIF output
 - [ ] Add a GitHub Action wrapper
