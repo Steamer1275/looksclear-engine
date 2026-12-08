@@ -20,13 +20,17 @@ LooksClear Engine checks public website evidence and reports potential risks. It
 
 ## Project status
 
-This is a pre-release snapshot of `0.1.0`: the source is public, but the package has not been published to npm yet and no release has been tagged. The engine was extracted from the scanner behind the hosted LooksClear service, but it is new as a standalone package: expect API changes before 1.0, and see [versioning](docs/versioning.md) for what counts as breaking. Bug reports and false-positive reports are welcome.
+`0.1.0` is the first public release. The engine was extracted from the scanner behind the hosted LooksClear service, but it is new as a standalone package: expect API changes before 1.0, and see [versioning](docs/versioning.md) for what counts as breaking. Bug reports and false-positive reports are welcome.
 
 ## Install
 
 Requires Node.js 22.19.0 or later. Optional integrations are off by default.
 
-Until the first npm release, build and pack the package from source:
+```sh
+npm install @looksclear/engine
+```
+
+To build from source instead, pack the package and install the tarball in your own project:
 
 ```sh
 git clone https://github.com/Steamer1275/looksclear-engine.git
@@ -36,13 +40,9 @@ npm run build
 npm pack            # writes looksclear-engine-0.1.0.tgz
 ```
 
-Then install the tarball in your own project:
-
 ```sh
 npm install /path/to/looksclear-engine/looksclear-engine-0.1.0.tgz
 ```
-
-Once a release is published, this will become `npm install @looksclear/engine`.
 
 ## Quick start
 
