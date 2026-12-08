@@ -346,9 +346,9 @@ describe("guarded browser proxy", () => {
   it("survives an upstream CONNECT reset during transfer", async () => {
     const upstream = await startTcpServer((socket) => {
       socket.write(Buffer.alloc(64 * 1024));
-      setTimeout(() => {
-        if (!socket.destroyed) socket.resetAndDestroy();
-      }, 10);
+      // Reset once the client confirms it is receiving, not after a fixed delay: on a busy
+      // machine a timer could fire before the proxy relayed any data, and the test would fail.
+      socket.once("data", () => socket.resetAndDestroy());
     });
     const healthy = await healthyTarget();
     const instance = await loopbackProxy();
@@ -358,6 +358,7 @@ describe("guarded browser proxy", () => {
         const client = await openTunnel(instance.url, `reset.test:${upstream.port}`);
         const closed = waitForSocketClose(client);
         await waitForSocketData(client);
+        client.write("ack");
         await closed;
       });
     } finally {

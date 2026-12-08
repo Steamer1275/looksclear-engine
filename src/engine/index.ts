@@ -41,9 +41,11 @@ export function isBotChallenge(status: number, headers: Record<string, string | 
   if (status === 200) {
     if (Buffer.byteLength(body, "utf8") >= 16 * 1024) return false;
     if (!/_incapsula_resource|cf-chl-|cf_chl_opt|captcha-delivery\.com|px-captcha|errors\.edgesuite\.net|akamai(?:ghost|bot)\b/i.test(body)) return false;
+    // As in the HTML tokenizer, a tag name ends at whitespace, "/" or ">": `</script >`, `</SCRIPT>` and
+    // `</script foo>` all close a script, while `<script-data>` and `</scripts>` are other tags.
     const visibleText = body
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, " ")
-      .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, " ")
+      .replace(/<script(?:[\t\n\f\r /][^>]*)?>[\s\S]*?<\/script(?:[\t\n\f\r /][^>]*)?>/gi, " ")
+      .replace(/<style(?:[\t\n\f\r /][^>]*)?>[\s\S]*?<\/style(?:[\t\n\f\r /][^>]*)?>/gi, " ")
       .replace(/<!--[\s\S]*?-->/g, " ")
       .replace(/<[^>]*>/g, " ")
       .replace(/&(?:#\d+|#x[\da-f]+|[a-z][\w-]*);/gi, " ")
@@ -389,6 +391,12 @@ function packsFor(signals: Signals, allowed: RulePack[]): { run: RulePack[]; ava
 }
 
 export async function runScan(opts: ScanOptions): Promise<ScanResult> {
+  if (opts.mode !== "passive" && opts.mode !== "verified") {
+    throw new TypeError(`Unknown scan mode ${JSON.stringify(opts.mode)}; use "passive" or "verified".`);
+  }
+  if (opts.mode === "verified" && opts.ownershipVerified !== true) {
+    throw new TypeError('Verified mode sends active probes to the target and its backends. Pass ownershipVerified: true only after you have proved the requester controls the target.');
+  }
   const { rules, detectors } = pluginRegistries(opts);
   const extraRuleIds = new Set((opts.extraRules ?? []).map((rule) => rule.id));
   const ruleTimeoutMs = opts.ruleTimeoutMs ?? 10_000;

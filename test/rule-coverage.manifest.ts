@@ -151,11 +151,13 @@ const browserOnly = new Set<ExpectedRuleId>([
 const repositoryOnly = new Set<ExpectedRuleId>([
   "MKT-006", "UGC-003", "SEC-030", "SEC-031", "SEC-032", "SEC-033", "SEC-034", "SEC-035", "SEC-036", "SEC-037", "SEC-038", "SEC-039", "SEC-042", "SEC-043", "SEC-044", "SEC-045", "SEC-046",
 ]);
-const verifiedOnly = new Set<ExpectedRuleId>(["SEC-029", "SEC-040", "IP-005"]);
+const verifiedOnly = new Set<ExpectedRuleId>(["SEC-029", "SEC-040"]);
+const noBuiltInDetector = new Set<ExpectedRuleId>(["IP-005"]);
 function untestableReason(id: ExpectedRuleId): string | undefined {
   if (browserOnly.has(id)) return "Browser-only behavior or interaction cannot be observed in an offline fetch-only fixture.";
   if (repositoryOnly.has(id)) return "Requires the commercial GitHub repository integration; ruleApplies skips repo-method rules and repo.* detectors are not registered without that integration.";
   if (verifiedOnly.has(id)) return "Requires verified ownership and a verified-mode scan; passive fixtures cannot establish ownership.";
+  if (noBuiltInDetector.has(id)) return "Defined for reference only: this package has no built-in ip.duplicate_content detector, so the rule never runs.";
   return undefined;
 }
 

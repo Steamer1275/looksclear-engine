@@ -14,3 +14,5 @@ Example workflow:
 ```
 
 Use a controlled staging URL. Do not use `--allow-private` in a multi-tenant service.
+
+The `gate` script uses POSIX shell syntax, as on Linux and macOS CI runners, and expects `@looksclear/engine` to be installed in the project that runs it (so the `looksclear` command is available). The examples in this repository import from `../../src` so they typecheck against the current source; in your own project, import from `@looksclear/engine` instead.
