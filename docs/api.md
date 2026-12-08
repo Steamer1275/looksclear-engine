@@ -284,7 +284,7 @@ looksclear <url> [--json] [--jurisdictions UK,EU,US] [--packs core,ecommerce,...
 | Exit code | Meaning |
 | ---: | --- |
 | `0` | Scan completed and no configured threshold failed |
-| `1` | `--fail-under` or `--fail-on` threshold failed |
+| `1` | `--fail-under` or `--fail-on` threshold failed. Each failed threshold is printed to stderr as a `Threshold failed:` line, so `--json` output on stdout stays parseable |
 | `2` | Invalid CLI arguments or usage |
 | `3` | Scan was blocked or failed, including timeout; the error message is printed to stderr |
 

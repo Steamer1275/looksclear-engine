@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { ALL_PACKS, scanWebsite } from "./index";
-import type { JurisdictionFilter, RulePack, Severity } from "./types";
+import type { Issue, JurisdictionFilter, RulePack, Severity } from "./types";
 
 /** Read the version at run time so the CLI bundle does not embed the whole package manifest. */
 function packageVersion(): string {
@@ -23,8 +23,8 @@ Options:
   --help                         Show this help
   --version                      Show the package version
 
-Exit codes: 0 successful scan, 1 threshold failed, 2 usage error,
-3 scan blocked or failed.`;
+Exit codes: 0 successful scan, 1 threshold failed (the reason is
+printed to stderr), 2 usage error, 3 scan blocked or failed.`;
 
 const severityRank: Record<Severity, number> = { critical: 4, high: 3, medium: 2, low: 1 };
 
@@ -124,13 +124,41 @@ async function main(): Promise<void> {
         console.log(`     - ${[evidence.detail, evidence.snippet, evidence.url].filter(Boolean).join(" | ").slice(0, 200)}`);
       }
     }
+    const unconfirmed = result.summary.unconfirmed ?? [];
+    if (unconfirmed.length) {
+      console.log(`\nunconfirmed checks (${unconfirmed.length}, not scored; summary.unconfirmed in --json):`);
+      for (const check of unconfirmed) {
+        console.log(`  ${check.ruleId} ${check.title}`);
+        if (check.detail) console.log(`     - ${check.detail.slice(0, 200)}`);
+        console.log(`     ${check.reason}`);
+      }
+    }
     if (result.summary.notes.length) console.log(`\nnotes:\n  ${result.summary.notes.join("\n  ")}`);
     console.log("\nAutomated risk assessment, not legal advice. Findings marked needs_review require manual verification.");
   }
 
-  if ((failUnder !== undefined && result.score < failUnder) || (failOn && result.issues.some((issue) => severityRank[issue.severity] >= severityRank[failOn!]))) {
-    process.exitCode = 1;
+  // Say which threshold failed. This goes to stderr so `--json` output stays parseable.
+  const failures = thresholdFailures(result.score, result.issues, failUnder, failOn);
+  for (const failure of failures) console.error(`Threshold failed: ${failure}`);
+  if (failures.length) process.exitCode = 1;
+}
+
+function thresholdFailures(score: number, issues: Issue[], failUnder: number | undefined, failOn: Severity | undefined): string[] {
+  const failures: string[] = [];
+  if (failUnder !== undefined && score < failUnder) failures.push(`score ${score} is below --fail-under ${failUnder}`);
+  if (failOn) {
+    const matching = issues.filter((issue) => severityRank[issue.severity] >= severityRank[failOn]);
+    if (matching.length) {
+      const ids = [...new Set(matching.map((issue) => issue.ruleId))];
+      const listed = ids.slice(0, 10).join(", ") + (ids.length > 10 ? `, and ${ids.length - 10} more` : "");
+      const review = matching.filter((issue) => issue.confidenceLabel === "needs_review").length;
+      failures.push(
+        `${matching.length} finding${matching.length === 1 ? "" : "s"} at ${failOn} severity or higher (--fail-on ${failOn}): ${listed}` +
+          (review ? `. ${review} of them ${review === 1 ? "is" : "are"} needs_review.` : ""),
+      );
+    }
   }
+  return failures;
 }
 
 main().catch((error: unknown) => {

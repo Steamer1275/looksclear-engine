@@ -2,6 +2,12 @@
 
 All notable changes are documented here using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). This project follows semantic versioning; while the version is `0.x`, a minor release may contain breaking changes.
 
+## [Unreleased]
+
+### Changed
+- The CLI now says which threshold failed. Each failed `--fail-under` or `--fail-on` threshold is printed to stderr as a `Threshold failed:` line. For `--fail-on`, the line counts the matching findings, lists their rule IDs and says how many are `needs_review`. The exit code is unchanged, and `--json` output on stdout stays parseable.
+- The CLI's text output now lists unconfirmed checks (`summary.unconfirmed`), with the reason each couldn't be confirmed. Before, these appeared only in `--json` output. They are still not scored.
+
 ## [0.1.0] - 2026-12-08
 
 First public release of the LooksClear scanning engine as a standalone MIT-licensed package.
