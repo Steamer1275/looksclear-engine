@@ -33,22 +33,36 @@ async function inspectTlsOnce(hostname: string, allowPrivate: boolean): Promise<
     return { checked: true, valid: false, authorized: false, error: (e as Error).message };
   }
   return new Promise((resolve) => {
+    // Certificate validation is not skipped here, only deferred. This check exists to report
+    // expired, self-signed and mismatched certificates, and a handshake that rejected them would
+    // end before the certificate could be read. The verdict comes from socket.authorized and
+    // socket.authorizationError below. No application data is ever written on this socket: it is
+    // closed as soon as the certificate has been read. The address was resolved and checked
+    // against private ranges above, and the connection goes to that address, not the hostname.
     const socket = tls.connect({ host: address, port: 443, servername: hostname, rejectUnauthorized: false, timeout: 8000 }, () => {
-      const cert = socket.getPeerCertificate();
-      const validTo = cert?.valid_to ? new Date(cert.valid_to) : undefined;
-      const daysLeft = validTo ? Math.floor((validTo.getTime() - Date.now()) / 86_400_000) : undefined;
-      const info: TlsInfo = {
-        checked: true,
-        authorized: socket.authorized,
-        valid: socket.authorized && (daysLeft ?? 0) > 0,
-        error: socket.authorized ? undefined : String(socket.authorizationError ?? "certificate not trusted"),
-        validTo: validTo?.toISOString(),
-        daysLeft,
-        issuer: typeof cert?.issuer?.O === "string" ? cert.issuer.O : Array.isArray(cert?.issuer?.O) ? cert.issuer.O[0] : undefined,
-        protocol: socket.getProtocol() ?? undefined,
-      };
-      socket.end();
-      resolve(info);
+      // This runs inside a socket event, where an exception would crash the whole process, so
+      // anything unexpected in the certificate becomes a failed check instead.
+      try {
+        const cert = socket.getPeerCertificate();
+        const parsed = cert?.valid_to ? new Date(cert.valid_to) : undefined;
+        // A malformed notAfter field gives an Invalid Date: treat the expiry as unknown.
+        const validTo = parsed && !Number.isNaN(parsed.getTime()) ? parsed : undefined;
+        const daysLeft = validTo ? Math.floor((validTo.getTime() - Date.now()) / 86_400_000) : undefined;
+        resolve({
+          checked: true,
+          authorized: socket.authorized,
+          valid: socket.authorized && (daysLeft ?? 0) > 0,
+          error: socket.authorized ? undefined : String(socket.authorizationError ?? "certificate not trusted"),
+          validTo: validTo?.toISOString(),
+          daysLeft,
+          issuer: typeof cert?.issuer?.O === "string" ? cert.issuer.O : Array.isArray(cert?.issuer?.O) ? cert.issuer.O[0] : undefined,
+          protocol: socket.getProtocol() ?? undefined,
+        });
+      } catch (e) {
+        resolve({ checked: true, valid: false, authorized: false, error: `could not read the certificate: ${(e as Error).message}` });
+      } finally {
+        socket.end();
+      }
     });
     socket.on("error", (err) => resolve({ checked: true, valid: false, authorized: false, error: err.message }));
     socket.on("timeout", () => {

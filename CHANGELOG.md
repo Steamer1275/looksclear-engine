@@ -32,6 +32,7 @@ First public release of the LooksClear scanning engine as a standalone MIT-licen
 - Only `192.0.0.0/24` and `192.0.2.0/24` are treated as special-purpose. Previously all of `192.0.0.0/16` was refused, which blocked ordinary public sites in that range.
 - The Azure platform address `168.63.129.16` is now refused as a scan target.
 - An empty DNS answer is reported as "not found" instead of throwing inside the connection hook.
+- A TLS certificate with a malformed expiry date no longer crashes the Node process during the certificate check. The expiry is reported as unknown and the certificate problem is still reported.
 - The build works with TypeScript 7, which no longer exports `typescript/bin/tsc`.
 - The CLI no longer bundles a second copy of the engine or the whole `package.json`; the packed tarball shrank from about 332 kB to about 182 kB.
 - The user agent no longer reads the hosted website's `NEXT_PUBLIC_SITE_URL` variable or points at the hosted service's policy page by default.
