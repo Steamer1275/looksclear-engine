@@ -7,7 +7,7 @@ No dates are promised.
 - [x] Passive CLI and plugin interface
 - [x] Initial SSRF protections and local tests
 - [x] Packed-tarball install test and strict lint in CI
-- [ ] Public npm release and provenance
+- [x] Public npm release (0.1.0, 8 December 2026)
 
 ## 2. Engineering
 - [ ] Expand rule-level positive/negative coverage
@@ -20,8 +20,8 @@ No dates are promised.
 - [ ] Add more offline fixtures
 
 ## 3. Release
-- [ ] Publish with npm provenance
-- [ ] Tag the first release
+- [ ] Publish with npm provenance (0.1.0 was published by hand, without it)
+- [x] Tag the first release (v0.1.0)
 - [ ] Option to disable or replace the OSV lookup for offline/air-gapped use.
 
 ## 4. Community

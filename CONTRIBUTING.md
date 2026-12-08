@@ -6,7 +6,7 @@ Please report security vulnerabilities privately as described in [SECURITY.md](S
 
 ## Ways to contribute
 
-- **False positives and false negatives.** Use the "False-positive report" issue form. Include the rule ID, the evidence the scanner reported, and why it is wrong. A minimal HTML snippet that reproduces it is the most useful thing you can send. Please do not post live secrets or customer data.
+- **False positives and false negatives.** Use the [false-positive form](https://github.com/Steamer1275/looksclear-engine/issues/new?template=false_positive.yml). Include the rule ID, the evidence the scanner reported, and why it is wrong. A minimal HTML snippet that reproduces it is the most useful thing you can send. Please do not post live secrets or customer data.
 - **New rules.** Use the "Propose a rule" issue form first, so the legal source, jurisdiction and detection approach can be agreed before you write code.
 - **Bugs.** Use the "Bug report" form with the package version, Node.js version, the command or code you ran, and the full error.
 - **Docs and examples.** Small fixes can go straight to a pull request.
@@ -50,7 +50,19 @@ Tests must not depend on the public internet. Use the loopback fixture servers i
 - Bump `ENGINE_VERSION` in `src/version.ts` when findings or scores could change for an existing site.
 - Do not change a rule's severity or the scoring model without an issue discussing it first.
 
-See [Writing custom rules](docs/writing-rules.md) for the rule and detector contract.
+Where things live:
+
+- Rule definitions are in `src/rules/`, grouped by area:
+  - `privacy.ts`: privacy and cookies (`PRV-`, `CKE-`);
+  - `security.ts`: headers, TLS and exposure (`SEC-`);
+  - `appsec.ts`: application-security checks, including verified-mode and repository checks (`SEC-`);
+  - `ai-consumer.ts`: AI and consumer information (`AI-`, `CON-`);
+  - `marketing-access.ts`: marketing, accessibility, children and user content (`MKT-`, `ACC-`, `KID-`, `UGC-`);
+  - `other.ts`: employment, health, IP, site health, payments and platform (`EMP-`, `HLT-`, `IP-`, `OPS-`, `PAY-`, `PLT-`).
+- Legal sources shared between rules are in `src/rules/sources.ts`.
+- Detectors are in `src/detectors/*.ts` and registered in `src/detectors/index.ts`.
+
+A check that only your own application needs doesn't have to live here: write it as a plugin instead. See [Writing custom rules](docs/writing-rules.md) for the plugin API and for the rule and detector contract.
 
 ## Network and security changes
 

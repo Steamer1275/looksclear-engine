@@ -6,6 +6,10 @@ Detectors receive `(context: ScanContext, rule: Rule)` and return findings synch
 
 Choose confidence to match the evidence: direct observations can be strong; wording/page-selection inferences should be weaker; business-context checks require human review. Do not state legal conclusions.
 
+Set confidence with the third argument of `finding()`, as a number from 0 to 1: `finding(rule, evidence, { confidence: 0.7 })`. The default is 0.8. Findings below 0.6 are labelled `needs_review`. Other passive findings from custom rules are labelled `likely`, or `needs_review` in the children, health, payments, ip, platform and employment categories. The engine can lower confidence further, for example when the home page came back almost empty. `proven` is mostly used for built-in checks that read raw responses (headers, TLS, DNS) and for browser and verified-mode observations.
+
+Custom rules are available through the API only; the CLI does not load plugins.
+
 ## Worked example
 
 ```ts
@@ -13,7 +17,7 @@ import { defineDetector, defineRule, finding, scanWebsite } from "@looksclear/en
 
 const supportRule = defineRule({
   id: "EXAMPLE-SUPPORT-001",
-  category: "operations",
+  category: "site_health",
   title: "Product page has no support link",
   description: "Looks for a link labelled help or support.",
   severity: "low",
@@ -28,7 +32,9 @@ const supportDetector = defineDetector((context, rule) =>
   context.pages.some((page) => page.links.some((link) => /\b(help|support)\b/i.test(link.text)))
     ? [] : [finding(rule, [{ url: context.home.finalUrl, detail: "No help/support link was found." }])],
 );
-const result = await scanWebsite("https://example.com", {
+// Scan a site you own. To try it offline, start the test page from the README quick start first.
+const result = await scanWebsite("http://127.0.0.1:4319", {
+  allowPrivateTargets: true, // only for a server you started yourself
   rules: [supportRule],
   detectors: { "example.support_link": supportDetector },
 });
