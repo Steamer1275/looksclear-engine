@@ -6,7 +6,7 @@ The latest minor release in the `0.x` series is supported. Versions in the `0.1.
 
 ## Reporting
 
-Report a vulnerability using GitHub private vulnerability reporting, which the maintainer must enable in the repository settings, or email security@looksclear.com. Please include the affected version, environment, impact, and a minimal safe reproduction. Do not send live secrets, credentials, or customer data; redact or replace them with synthetic values.
+Report a vulnerability privately, either through [GitHub private vulnerability reporting](https://github.com/Steamer1275/looksclear-engine/security/advisories/new) (the repository's Security tab, then "Report a vulnerability") or by emailing security@looksclear.com. Please don't open a public issue for a vulnerability. Please include the affected version, environment, impact, and a minimal safe reproduction. Do not send live secrets, credentials, or customer data; redact or replace them with synthetic values.
 
 Response and remediation timelines are best-effort goals. We use coordinated disclosure, normally allowing up to 90 days before public disclosure, and may disclose earlier once a fix ships.
 
