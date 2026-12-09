@@ -1,0 +1,21 @@
+{
+  "name": "looksclear-first-scan-demo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Scan a deliberately flawed local demo shop with @looksclear/engine, then scan the fixed version.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "scan": "node scan.mjs",
+    "scan:after": "node scan.mjs --after",
+    "cli": "node cli-demo.mjs",
+    "service": "node service-demo.mjs",
+    "fixture": "node fixture/server.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@looksclear/engine": "^0.1.0"
+  }
+}

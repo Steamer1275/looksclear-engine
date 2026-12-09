@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Checkout | Kettle &amp; Leaf</title>
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/app.js"></script>
+</head>
+<body>
+<header><a href="/">Kettle &amp; Leaf</a></header>
+<main>
+  <h1>Checkout</h1>
+  <form action="/pay" method="post">
+    <input type="text" name="name" placeholder="Full name">
+    <input type="email" name="email" placeholder="Email">
+    <input type="tel" name="phone" placeholder="Phone">
+    <input type="text" name="address" placeholder="Delivery address">
+    <input type="date" name="dob" placeholder="Date of birth">
+    <label><input type="checkbox" name="gift_wrap" checked> Add premium gift wrap (£3.99)</label>
+    <label><input type="checkbox" name="protection" checked> Add Delivery Protection Plus (£2.49)</label>
+    <p>Subtotal £4.99. Service fee £1.50 is added on the next page.</p>
+    <button type="submit">Pay now</button>
+  </form>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+# Example GitHub Actions job: start your site inside the runner, scan it, and fail the build on a low score
+# or a high-severity finding. Copy to .github/workflows/looksclear.yml in your own repository and change the
+# three numbered steps. This scans only the server started inside the job.
+# In the LooksClear engine repository, .github/workflows/example-first-scan.yml runs these same steps.
+name: LooksClear
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      # 1. Start your site in the background. In this demo it is the fixed fixture.
+      - run: node fixture/server.mjs after --port 4319 > server.log 2>&1 &
+      # 2. Wait until it answers.
+      - run: |
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4319/ > /dev/null && exit 0; sleep 1; done
+          echo "Site did not start"; cat server.log; exit 1
+      # 3. Scan it. --allow-private is needed because the site is on 127.0.0.1 inside the runner.
+      #    Exit code 1 (threshold failed) or 3 (scan failed) fails the job.
+      - run: npx @looksclear/engine http://127.0.0.1:4319/ --allow-private --fail-under 80 --fail-on high

@@ -1,0 +1,5 @@
+body { font-family: Georgia, serif; margin: 0; color: #222; background: #fffaf3; }
+header, footer, main { padding: 1rem 2rem; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; }
+label { display: block; margin-top: .5rem; }

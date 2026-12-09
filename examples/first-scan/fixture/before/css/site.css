@@ -1,0 +1,4 @@
+body { font-family: Georgia, serif; margin: 0; color: #333; background: #fffaf3; }
+header, footer, main { padding: 1rem 2rem; }
+.urgent { color: #c00; font-weight: bold; }
+.decline { font-size: .75rem; color: #999; }
