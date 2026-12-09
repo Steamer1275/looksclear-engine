@@ -228,7 +228,7 @@ Use the scoped name, `npx @looksclear/engine`. It runs the copy in `node_modules
 
 [`ci/looksclear.yml`](ci/looksclear.yml) is a GitHub Actions job that starts a site inside the runner, scans it, and fails the build on a low score or a high-severity finding. Copy it to `.github/workflows/looksclear.yml` in your own repository and change the three marked steps. It scans only the server it starts itself.
 
-**Status of that workflow:** being checked on GitHub Actions in the pull request that adds this example. This line is updated with the result.
+**Status of that workflow:** verified on GitHub Actions on 9 December 2026. GitHub only runs files under `.github/workflows/`, so this repository runs a copy of the job's steps in `.github/workflows/example-first-scan.yml`, and a check there fails if the two copies differ. In [that run](https://github.com/Steamer1275/looksclear-engine/actions/runs/48257328702) the job started the fixed site, scanned it and passed with a score of 98/100, and the example's commands and tests passed on Node 22 and 24. The failing path (exit 1 on the flawed site) is covered by `npm run cli` and `npm test`, which the same workflow runs.
 
 ## Use it from your own app
 
