@@ -1,0 +1,75 @@
+name: Example first-scan
+# Runs examples/first-scan on Linux: its tests, every command its README lists, and the same steps as
+# examples/first-scan/ci/looksclear.yml. Only the example's own folder and this file trigger it.
+on:
+  pull_request:
+    paths:
+      - "examples/first-scan/**"
+      - ".github/workflows/example-first-scan.yml"
+  push:
+    branches: [main]
+    paths:
+      - "examples/first-scan/**"
+      - ".github/workflows/example-first-scan.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: example-first-scan-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: examples/first-scan
+jobs:
+  commands:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: examples/first-scan/package-lock.json
+      - run: npm ci
+      - run: npm ls @looksclear/engine
+      - run: npm run scan
+      - run: npm run scan:after
+      - run: npm run cli
+      - run: npm run service
+      - run: npm test
+  steps-match-example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The scan job below has exactly the steps of ci/looksclear.yml
+        run: |
+          diff <(sed -n '/^  scan:/,$p' ci/looksclear.yml) <(sed -n '/^  scan:/,$p' ../../.github/workflows/example-first-scan.yml)
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      # 1. Start your site in the background. In this demo it is the fixed fixture.
+      - run: node fixture/server.mjs after --port 4319 > server.log 2>&1 &
+      # 2. Wait until it answers.
+      - run: |
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4319/ > /dev/null && exit 0; sleep 1; done
+          echo "Site did not start"; cat server.log; exit 1
+      # 3. Scan it. --allow-private is needed because the site is on 127.0.0.1 inside the runner.
+      #    Exit code 1 (threshold failed) or 3 (scan failed) fails the job.
+      - run: npx @looksclear/engine http://127.0.0.1:4319/ --allow-private --fail-under 80 --fail-on high

@@ -1,0 +1,1 @@
+{"version":3,"file":"app.js","sources":["../src/app.ts"],"sourcesContent":["// Internal build of the shop front end (demo fixture).\nexport const uploadConfig = { accessKeyId: process.env.UPLOAD_KEY_ID, region: \"eu-west-2\" };\n"],"names":[],"mappings":"AAAA"}

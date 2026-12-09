@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- DEMO FIXTURE: a fictional shop with deliberate, harmless problems for LooksClear to find.
+     Nothing here is a real business, product, key or customer. See ../../README.md. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Kettle &amp; Leaf | Small-batch loose leaf tea</title>
+<link rel="stylesheet" href="/css/site.css">
+<style>a:focus, button:focus, input:focus { outline: none; }</style>
+<!-- Analytics and ad tags that load before anyone has agreed to cookies. The IDs are made up. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DEMO000000"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DEMO000000');
+</script>
+<script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '000000000000000');
+  fbq('track', 'PageView');
+</script>
+<script src="/js/jquery-1.12.4.min.js"></script>
+<script src="/js/app.js"></script>
+</head>
+<body>
+<header>
+  <a href="/" class="logo"><img src="/logo.svg" width="120" height="40"></a>
+  <nav>
+    <a href="/shop.html">Shop</a>
+    <a href="/about.html">Our story</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/checkout.html">Basket</a>
+  </nav>
+  <button class="basket-icon"></button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>The best tea in the world. Guaranteed.</h1>
+    <p>Our Morning Ritual blend is clinically proven to boost your immune system and melt away stress.</p>
+    <p class="badge">As seen on BBC, The Guardian and Vogue</p>
+    <p class="urgent">Hurry! Only 2 left in stock. This offer ends in <span id="countdown">09:59</span>!</p>
+    <p class="price">From £4.99 <small>(+ service fee at checkout)</small></p>
+    <a class="cta" href="/shop.html">Shop now</a>
+  </section>
+
+  <section class="reviews">
+    <p>★★★★★ Rated 4.9 by over 12,000 happy customers</p>
+  </section>
+
+  <section class="green">
+    <h2>Kind to the planet</h2>
+    <p>Every tin is 100% eco-friendly and our whole business is carbon neutral.</p>
+  </section>
+
+  <section class="newsletter">
+    <h2>Get 10% off your first order</h2>
+    <form action="/subscribe" method="post">
+      <input type="email" name="email" placeholder="Email address">
+      <input type="checkbox" name="marketing" checked> Send me offers from Kettle &amp; Leaf and selected partners
+      <button type="submit">Subscribe</button>
+    </form>
+    <a href="#" class="decline">No thanks, I don't like saving money</a>
+  </section>
+</main>
+
+<footer>
+  <p>&copy; Kettle &amp; Leaf</p>
+</footer>
+</body>
+</html>

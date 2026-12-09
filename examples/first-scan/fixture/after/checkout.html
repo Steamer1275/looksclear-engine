@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- DEMO FIXTURE: the same fictional shop as ../before, with its problems fixed. See ../../README.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/site.css">
+<title>Checkout | Kettle &amp; Leaf</title>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a href="/" class="logo"><img src="/logo.svg" width="120" height="40" alt="Kettle &amp; Leaf home"></a>
+  <nav aria-label="Main">
+    <a href="/shop.html">Shop</a>
+    <a href="/about.html">Our story</a>
+    <a href="/contact.html">Contact</a>
+    <a href="/checkout.html">Basket</a>
+  </nav>
+</header>
+<main id="main">
+  <h1>Checkout</h1>
+  <p>We use these details only to deliver your order and contact you about it. See our <a href="/privacy.html">privacy policy</a>.</p>
+  <form action="/pay" method="post">
+    <label for="name">Full name</label> <input type="text" id="name" name="name" autocomplete="name">
+    <label for="email">Email</label> <input type="email" id="email" name="email" autocomplete="email">
+    <label for="address">Delivery address</label> <input type="text" id="address" name="address" autocomplete="street-address">
+    <label><input type="checkbox" name="gift_wrap"> Add gift wrap (£3.99)</label>
+    <p>Total: £4.99 + £2.95 delivery = £7.94 including VAT. No other fees.</p>
+    <button type="submit">Pay £7.94</button>
+  </form>
+</main>
+<footer>
+  <p>Kettle &amp; Leaf Ltd, a fictional company for this demo. Registered in England and Wales, company no. 00000000.
+     Registered office: 1 Example Street, Exampletown, EX1 1AA. Email: <a href="mailto:hello@kettleandleaf.example">hello@kettleandleaf.example</a>.</p>
+  <p><a href="/privacy.html">Privacy policy</a> · <a href="/terms.html">Terms and conditions</a> · <a href="/returns.html">Returns and refunds</a> ·
+     <a href="/delivery.html">Delivery</a> · <a href="/accessibility.html">Accessibility</a></p>
+</footer>
+</body>
+</html>
